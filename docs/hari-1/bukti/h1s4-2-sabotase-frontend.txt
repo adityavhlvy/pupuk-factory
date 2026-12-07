@@ -1,8 +1,0 @@
-✖ nama petani kosong, hanya spasi, atau tidak ada ditolak (1.995514ms)
-ℹ pass 6
-ℹ fail 1
-✖ failing tests:
-✖ nama petani kosong, hanya spasi, atau tidak ada ditolak (1.995514ms)
-  + actual - expected
-    actual: null,
-    expected: 'Nama petani wajib diisi',
