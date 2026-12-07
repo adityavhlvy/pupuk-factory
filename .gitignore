@@ -9,3 +9,6 @@ dist/
 api-go/api-go
 *.log
 docs/agent-runs/
+
+# Indeks lokal CodeGraph
+.codegraph/
