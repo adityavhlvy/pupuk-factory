@@ -1,30 +1,21 @@
-# Structure
+# Structure (repo map)
 
-## Layout monorepo (AGENTS.md)
-- api-go/ (REST API Go), web-react/ (form dan riwayat), docs/ (ADR, DoD), .github/ (CI, template PR)
+```
+api-go/
+  main.go            → entry point, port dari env PORT (default 8080), http.Server dengan timeout
+  handler.go         → router (semua endpoint), buatRekomendasi, hitungRingkasan, middleware
+  dosis.go           → tabel dosis, hitungDosis, hitungKarung, jumlahKarung
+  store.go           → tipe Rekomendasi + Store (memori)
+  handler_test.go    → test endpoint · dosis_test.go → test fungsi hitung
+  sentry_*.go        → integrasi Sentry (build tag "sentry")
+web-react/
+  src/App.jsx        → form + riwayat (UI tipis)
+  src/lib/validasi.mjs (+ .test.mjs) → validasi form
+  src/lib/angka.mjs (+ .test.mjs)    → baca angka dari input form
+docs/adr/            → keputusan arsitektur
+docs/                → DoD, checklist review
+.github/             → CI, template PR (JANGAN diubah agent)
+```
 
-## File penting api-go
-- handler.go: `NewRouter`, `buatRekomendasi`, `hitungRingkasan`, `writeError`, `withRecover`, `withCORS`
-- dosis.go: `hitungDosis`, `hitungKarung`, `jumlahKarung`
-- store.go: `Store` (`Add`, `Get`, `All`)
-- main.go: port dari env `PORT`, bawaan 8080 (api-go/main.go)
-- handler_test.go, dosis_test.go
-
-## File penting web-react
-- src/lib/validasi.mjs: `validasiForm`, `KOMODITAS`, `TINGKAT_HARA`
-- src/lib/angka.mjs: `bacaAngka`
-- src/App.jsx: komponen tipis, logika di src/lib (AGENTS.md)
-
-## Key types
-`HaraTanah`, `Dosis`, `Karung` (api-go/dosis.go); `Rekomendasi`, `Store` (api-go/store.go); `Ringkasan` (api-go/handler.go)
-
-## Endpoints (api-go/handler.go: NewRouter)
-`GET /health`, `POST /rekomendasi`, `GET /rekomendasi`, `GET /rekomendasi/{id}`, `GET /ringkasan`
-
-## Data flow
-Form -> `validasiForm` (web-react/src/lib/validasi.mjs) -> `POST /rekomendasi` -> `hitungDosis` -> `hitungKarung` -> `Store.Add` -> 201 (api-go/handler.go)
-
-## Jenis tiket -> file
-- Tiket validasi: api-go/handler.go + web-react/src/lib/validasi.mjs + test masing-masing (api-go/handler_test.go, web-react/src/lib/validasi.test.mjs)
-- Validasi frontend wajib bila tiket menyebut form (AGENTS.md, aturan kerja no. 5)
-- Tiket rumus dosis: api-go/dosis.go + api-go/dosis_test.go
+Peta jenis tiket → file (pengetahuan; aturannya di AGENTS.md):
+- Validasi input form (`POST /rekomendasi`) → `api-go/handler.go` + `api-go/handler_test.go` dan `web-react/src/lib/validasi.mjs` + `web-react/src/lib/validasi.test.mjs` (AGENTS.md aturan 5, ADR 0002).

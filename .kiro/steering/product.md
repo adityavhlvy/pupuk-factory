@@ -1,14 +1,9 @@
 # Product
 
-Aplikasi rekomendasi dosis pupuk. Angka dosis FIKTIF (AGENTS.md).
-Menghitung dosis Urea, SP-36, KCl (kg) dan jumlah karung 50 kg (api-go/dosis.go).
+Aplikasi rekomendasi dosis pupuk untuk pelatihan "From Copilot to Software Factory". Angka dosis **fiktif**.
 
-## Input (api-go/store.go, api-go/dosis.go)
-- nama_petani, komoditas (padi, jagung, kedelai), luas_ha
-- hara_tanah n, p, k: rendah, sedang, tinggi
-
-## Aturan bisnis
-- dosis = dosis dasar per ha x faktor hara x luas, dibulatkan ke kg terdekat (api-go/dosis.go: hitungDosis)
-- Jumlah karung 50 kg dibulatkan ke atas (api-go/dosis.go: jumlahKarung)
-- Data hanya di memori, hilang saat restart (api-go/store.go)
-- nama_petani = data pribadi, tidak boleh ke log (AGENTS.md, bagian Dilarang)
+- Petani/penyuluh mengisi: nama petani, komoditas (padi, jagung, kedelai), luas lahan (ha), hara tanah N/P/K (rendah/sedang/tinggi).
+- Sistem menghitung dosis Urea, SP-36, KCl (kg) = dosis dasar per ha × faktor hara × luas, lalu jumlah karung 50 kg (dibulatkan ke atas).
+- Riwayat rekomendasi dan ringkasan (jumlah, total luas, total & rata-rata Urea) bisa dilihat.
+- Semua pesan untuk pengguna dalam bahasa Indonesia yang sopan dan jelas.
+- Nama petani adalah data pribadi: tidak boleh ditulis ke log.
