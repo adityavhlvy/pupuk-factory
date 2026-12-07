@@ -1,0 +1,72 @@
+diff --git a/api-go/handler.go b/api-go/handler.go
+index c151ffd..c0c46df 100644
+--- a/api-go/handler.go
++++ b/api-go/handler.go
+@@ -6,6 +6,7 @@ import (
+ 	"log"
+ 	"net/http"
+ 	"strconv"
++	"strings"
+ )
+ 
+ // NewRouter menyusun semua endpoint.
+@@ -44,6 +45,11 @@ func buatRekomendasi(store *Store, w http.ResponseWriter, r *http.Request) {
+ 		return
+ 	}
+ 
++	if strings.TrimSpace(in.NamaPetani) == "" {
++		writeError(w, http.StatusBadRequest, "Nama petani tidak boleh kosong")
++		return
++	}
++
+ 	dosis, err := hitungDosis(in.Komoditas, in.LuasHa, in.Hara)
+ 	if err != nil {
+ 		writeError(w, http.StatusBadRequest, err.Error())
+diff --git a/api-go/handler_test.go b/api-go/handler_test.go
+index 886ff10..d22ce4d 100644
+--- a/api-go/handler_test.go
++++ b/api-go/handler_test.go
+@@ -50,6 +50,9 @@ func TestBuatRekomendasiDitolak(t *testing.T) {
+ 		pesan string
+ 	}{
+ 		{"bukan JSON", `halo`, "body harus JSON"},
++		{"nama kosong", `{"nama_petani":"","komoditas":"padi","luas_ha":1,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`, "Nama petani tidak boleh kosong"},
++		{"nama hanya spasi", `{"nama_petani":"   ","komoditas":"padi","luas_ha":1,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`, "Nama petani tidak boleh kosong"},
++		{"nama tidak ada", `{"komoditas":"padi","luas_ha":1,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`, "Nama petani tidak boleh kosong"},
+ 		{"komoditas tidak dikenal", `{"nama_petani":"Pak Tani","komoditas":"tebu","luas_ha":1,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`, "Komoditas harus padi, jagung, atau kedelai"},
+ 		{"hara salah", `{"nama_petani":"Pak Tani","komoditas":"padi","luas_ha":1,"hara_tanah":{"n":"x","p":"sedang","k":"sedang"}}`, "Hara tanah N, P, dan K harus rendah, sedang, atau tinggi"},
+ 	}
+diff --git a/web-react/src/lib/validasi.mjs b/web-react/src/lib/validasi.mjs
+index c7a9bc9..5f068aa 100644
+--- a/web-react/src/lib/validasi.mjs
++++ b/web-react/src/lib/validasi.mjs
+@@ -7,7 +7,10 @@ import { bacaAngka } from "./angka.mjs";
+ export const KOMODITAS = ["padi", "jagung", "kedelai"];
+ export const TINGKAT_HARA = ["rendah", "sedang", "tinggi"];
+ 
+-export function validasiForm({ komoditas, luas_ha, hara_tanah = {} }) {
++export function validasiForm({ nama_petani, komoditas, luas_ha, hara_tanah = {} }) {
++  if (typeof nama_petani !== "string" || nama_petani.trim() === "") {
++    return "Nama petani tidak boleh kosong";
++  }
+   if (!KOMODITAS.includes(komoditas)) {
+     return "Komoditas harus padi, jagung, atau kedelai";
+   }
+diff --git a/web-react/src/lib/validasi.test.mjs b/web-react/src/lib/validasi.test.mjs
+index 5706550..0351e90 100644
+--- a/web-react/src/lib/validasi.test.mjs
++++ b/web-react/src/lib/validasi.test.mjs
+@@ -31,3 +31,13 @@ test("hara tanah belum dipilih ditolak", () => {
+     "Hara tanah N, P, dan K harus rendah, sedang, atau tinggi",
+   );
+ });
++
++test("nama petani kosong atau hanya spasi ditolak", () => {
++  for (const nama_petani of ["", "   ", undefined]) {
++    assert.equal(
++      validasiForm({ nama_petani, komoditas: "padi", luas_ha: "1", hara_tanah: sedang }),
++      "Nama petani tidak boleh kosong",
++      `nama_petani = ${JSON.stringify(nama_petani)}`,
++    );
++  }
++});

@@ -1,0 +1,7 @@
+--- FAIL: TestBuatRekomendasiDitolak (0.00s)
+    --- FAIL: TestBuatRekomendasiDitolak/nama_petani_tidak_dikirim (0.00s)
+    --- FAIL: TestBuatRekomendasiDitolak/nama_petani_string_kosong (0.00s)
+    --- FAIL: TestBuatRekomendasiDitolak/nama_petani_hanya_spasi (0.00s)
+FAIL
+FAIL	pupuk-factory/api-go	0.003s
+FAIL
