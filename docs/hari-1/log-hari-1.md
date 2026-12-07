@@ -84,6 +84,21 @@ Pratinjau PNG tiap slide ada di `slide-hari-1-previews/`.
 | Terapkan butir 10 DoD (PR wajib punya assignee)? | ya / tidak | **ya** | Murah, dan mencegah PR tanpa penanggung jawab |
 | Isi 7 field tiket Linear secara manual atau biarkan bot? | manual / bot | **coba bot dulu di Hari 2** | Aturannya sudah tertulis di `AGENTS.md`. Kalau bot tidak mengisi, itu temuan yang layak dilaporkan |
 
+### 0.5 Yang tidak tersimpan, dan kenapa
+
+Tiga langkah panduan meminta bukti yang tidak sempat diarsipkan. Ini dicatat supaya tidak dianggap ada.
+
+| Langkah | Yang diminta | Kondisi |
+|---|---|---|
+| H1S4-1 | Implementation Plan dari agent, dicocokkan dengan `tasks.md` sebelum agent mulai | **Untuk PPK-1 tidak tersimpan** (di `/tmp`, terhapus). **Sudah diulang untuk PPK-2**, rencananya diarsipkan di `bukti/h1s4-1-latihan-ppk2/`. |
+| H1S2-2 | Empat jawaban review untuk diri sendiri (tertangkap, dikarang, melebar, dipagari) | **Tidak dalam bentuk empat jawaban.** Hasil penilaiannya ada di Lampiran G. |
+| H1S5-2 | Formulir review dicentang per aspek | **Ada di laptop, sekarang ikut repo.** File: `review/review-PPK-1.md`. |
+
+Hasil latihan ulang PPK-2 (di luar repo, hanya untuk mengarsipkan contoh): rencana 66 baris ditulis sebelum kode, test ditulis lebih dulu, merah dengan `undefined: KomoditasInfo`, lalu kode, lalu hijau. Isinya: `bukti/h1s4-1-latihan-ppk2/ppk2-plan.md`, `ppk2-test-merah.txt`, dan `ppk2-test-hijau.txt`. Rencana itu menyebut urutan kerja, 3 file yang akan diubah, daftar di luar lingkup, dan cara verifikasi akhir.
+
+Bukti tidak langsung untuk PPK-1: `api-go/handler_test.go` dan `web-react/src/lib/validasi.test.mjs` berisi test yang ditambahkan lebih dulu, kegagalan pertama tercatat `status = 201, ingin 400`, lalu lulus setelah kode diperbaiki. Rinciannya di Lampiran H.
+
+
 ---
 
 ## Peta baca
@@ -92,6 +107,7 @@ Pratinjau PNG tiap slide ada di `slide-hari-1-previews/`.
 |---|---|---|
 | 1 menit | [0. Halaman depan](#0-halaman-depan-apa-yang-sekarang-anda-punya) | Bukti nyata, hasil yang dibawa pulang, keputusan |
 | 5 menit | [`slide-hari-1.pptx`](slide-hari-1.pptx) | Slide 9 halaman untuk dibagikan ke teman atau tim |
+| 1 menit | [0.5 Yang tidak tersimpan](#05-yang-tidak-tersimpan-dan-kenapa) | Bukti yang belum diarsipkan |
 | 1 menit | [1. Hari 1 dalam satu gambar](#1-hari-1-dalam-satu-gambar) | Alur, hasil, dan kalimat untuk menjelaskan |
 | 3 menit | [2. Latar dan ide utama](#2-latar-dan-ide-utama) | Kenapa Hari 1 dikerjakan dengan cara ini |
 | 5 menit | [3. Alur kerja 8 langkah](#3-alur-kerja-8-langkah) | Apa yang dikerjakan, kenapa, hasilnya |

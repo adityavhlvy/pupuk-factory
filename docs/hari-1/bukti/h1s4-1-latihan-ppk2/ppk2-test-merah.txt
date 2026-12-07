@@ -1,0 +1,5 @@
+# pupuk-factory/api-go [pupuk-factory/api-go.test]
+./handler_test.go:109:12: undefined: KomoditasInfo
+./handler_test.go:113:13: undefined: KomoditasInfo
+FAIL	pupuk-factory/api-go [build failed]
+FAIL
