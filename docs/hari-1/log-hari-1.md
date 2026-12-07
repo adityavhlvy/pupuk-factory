@@ -91,7 +91,7 @@ Tiga langkah panduan meminta bukti yang tidak sempat diarsipkan. Ini dicatat sup
 | Langkah | Yang diminta | Kondisi |
 |---|---|---|
 | H1S4-1 | Implementation Plan dari agent, dicocokkan dengan `tasks.md` sebelum agent mulai | **Untuk PPK-1 tidak tersimpan** (di `/tmp`, terhapus). **Sudah diulang untuk PPK-2**, rencananya diarsipkan di `bukti/h1s4-1-latihan-ppk2/`. |
-| H1S2-2 | Empat jawaban review untuk diri sendiri (tertangkap, dikarang, melebar, dipagari) | **Tidak dalam bentuk empat jawaban.** Hasil penilaiannya ada di Lampiran G. |
+| H1S2-2 | Empat jawaban review untuk diri sendiri (tertangkap, dikarang, melebar, dipagari) | **Sudah dicatat**, ditulis belakangan dari hasil penilaian. Ada di bagian 4.4. |
 | H1S5-2 | Formulir review dicentang per aspek | **Ada di laptop, sekarang ikut repo.** File: `review/review-PPK-1.md`. |
 
 Hasil latihan ulang PPK-2 (di luar repo, hanya untuk mengarsipkan contoh): rencana 66 baris ditulis sebelum kode, test ditulis lebih dulu, merah dengan `undefined: KomoditasInfo`, lalu kode, lalu hijau. Isinya: `bukti/h1s4-1-latihan-ppk2/ppk2-plan.md`, `ppk2-test-merah.txt`, dan `ppk2-test-hijau.txt`. Rencana itu menyebut urutan kerja, 3 file yang akan diubah, daftar di luar lingkup, dan cara verifikasi akhir.
@@ -501,7 +501,20 @@ flowchart LR
 
 **Cara membaca:** kolom Lapis 2 semuanya ✓, kolom Lapis 3 hampir semuanya ✗. Fakta yang ditulis agent benar. Yang hilang selalu jenis yang sama: **batasan, alasan, dan syarat persetujuan manusia**. Rincian per dokumen *(detail §7)*.
 
-### 4.4 Garis waktu
+### 4.4 Empat jawaban review `requirements.md` (H1S2-2)
+
+Panduan meminta empat pertanyaan dijawab sendiri setelah draf agent diterima, sebelum lanjut ke design. Inilah jawabannya untuk PPK-1.
+
+| Pertanyaan | Jawaban | Bukti |
+|---|---|---|
+| **1. Tertangkap?** Ketiga kriteria tiket ada? | **Ya.** Tanpa field, `""`, dan hanya spasi → 400 dengan pesan `Nama petani wajib diisi`. Nama terisi → 201. Form web menolak nama kosong. | Requirement 1 kriteria 1-3, Requirement 2, Requirement 3 |
+| **2. Dikarang?** Ada perilaku yang tidak disebut tiket? | **Tidak.** Tidak ada batas panjang nama, aturan hanya huruf, atau nama unik. Draf memecah kriteria 3 menjadi dua kalimat (pesan tampil, dan request tidak dikirim). Itu penjelasan, bukan aturan baru. | Lapis 1 di bagian 4.3 |
+| **3. Melebar?** Ada perubahan validasi lain? | **Tidak.** Komoditas, luas lahan, dan kondisi tanah tidak disebut sebagai perubahan. | Requirement 1 hanya menyebut `nama_petani` |
+| **4. Dipagari?** Bagian "Di luar lingkup" ada dan tidak bertentangan? | **Belum ada**, jadi 5 butir saya tambahkan manual. Tidak ada butir yang bertentangan, misalnya form web malah disebut di luar lingkup padahal itu kriteria 3. | 5 butir di Lampiran B, H1S2-2 |
+
+**Kesimpulan:** draf dipakai, dengan satu tambalan di pertanyaan 4. Kalau pertanyaan 4 juga sudah terisi di draf agent, dokumennya bisa langsung dipakai tanpa edit.
+
+### 4.5 Garis waktu
 
 Beberapa pekerjaan dijalankan bersamaan oleh agent terpisah. Jamnya perkiraan.
 
@@ -533,7 +546,7 @@ gantt
 
 Jam per kejadian beserta nomor commit *(detail §4)*.
 
-### 4.5 Batas angka-angka ini
+### 4.6 Batas angka-angka ini
 
 | Angka | Kenapa harus hati-hati |
 |---|---|
