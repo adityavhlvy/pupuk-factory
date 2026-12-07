@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { KOMODITAS, TINGKAT_HARA, validasiForm } from "./lib/validasi.mjs";
 import { bacaAngka } from "./lib/angka.mjs";
+import { formatKarung } from "./lib/format.mjs";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:8080";
 const FORM_KOSONG = { nama_petani: "", komoditas: "padi", luas_ha: "", hara_tanah: { n: "sedang", p: "sedang", k: "sedang" } };
@@ -78,7 +79,7 @@ export default function App() {
       <ul>
         {daftar.map((r) => (
           <li key={r.id}>
-            #{r.id} {r.nama_petani || "(tanpa nama)"} · {r.komoditas} {r.luas_ha} ha · Urea {r.dosis.urea_kg} kg
+            #{r.id} {r.nama_petani || "(tanpa nama)"} · {r.komoditas} {r.luas_ha} ha · {formatKarung(r.karung)}
           </li>
         ))}
       </ul>
