@@ -32,6 +32,9 @@ func NewRouter(store *Store) http.Handler {
 	mux.HandleFunc("GET /ringkasan", func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, hitungRingkasan(store.All()))
 	})
+	mux.HandleFunc("GET /komoditas", func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, http.StatusOK, daftarKomoditas())
+	})
 	mux.HandleFunc("OPTIONS /", func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusNoContent)
 	})

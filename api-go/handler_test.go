@@ -111,3 +111,27 @@ func TestRingkasan(t *testing.T) {
 		t.Errorf("ringkasan = %+v, ingin %+v", r, ingin)
 	}
 }
+
+func TestDaftarKomoditas(t *testing.T) {
+	rec := kirim(t, NewRouter(NewStore()), http.MethodGet, "/komoditas", "")
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, ingin 200", rec.Code)
+	}
+	var got []KomoditasInfo
+	if err := json.NewDecoder(rec.Body).Decode(&got); err != nil {
+		t.Fatal(err)
+	}
+	ingin := []KomoditasInfo{
+		{Komoditas: "jagung", UreaKgPerHa: 300, SP36KgPerHa: 150, KClKgPerHa: 100},
+		{Komoditas: "kedelai", UreaKgPerHa: 50, SP36KgPerHa: 100, KClKgPerHa: 75},
+		{Komoditas: "padi", UreaKgPerHa: 250, SP36KgPerHa: 100, KClKgPerHa: 75},
+	}
+	if len(got) != len(ingin) {
+		t.Fatalf("jumlah = %d, ingin %d: %+v", len(got), len(ingin), got)
+	}
+	for i := range ingin {
+		if got[i] != ingin[i] {
+			t.Errorf("urutan %d = %+v, ingin %+v", i, got[i], ingin[i])
+		}
+	}
+}

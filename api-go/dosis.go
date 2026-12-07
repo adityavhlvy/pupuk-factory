@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"math"
+	"sort"
 	"strings"
 )
 
@@ -78,4 +79,22 @@ func hitungKarung(d Dosis) Karung {
 // jumlahKarung membulatkan ke atas: 120 kg → 3 karung.
 func jumlahKarung(kg int) int {
 	return (kg + IsiKarungKg - 1) / IsiKarungKg
+}
+
+// KomoditasInfo adalah dosis dasar per hektare satu komoditas (hara tanah sedang).
+type KomoditasInfo struct {
+	Komoditas   string `json:"komoditas"`
+	UreaKgPerHa int    `json:"urea_kg_per_ha"`
+	SP36KgPerHa int    `json:"sp36_kg_per_ha"`
+	KClKgPerHa  int    `json:"kcl_kg_per_ha"`
+}
+
+// daftarKomoditas mengembalikan semua komoditas yang didukung, urut abjad.
+func daftarKomoditas() []KomoditasInfo {
+	out := make([]KomoditasInfo, 0, len(dosisDasarPerHa))
+	for nama, d := range dosisDasarPerHa {
+		out = append(out, KomoditasInfo{Komoditas: nama, UreaKgPerHa: d.UreaKg, SP36KgPerHa: d.SP36Kg, KClKgPerHa: d.KClKg})
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].Komoditas < out[j].Komoditas })
+	return out
 }
