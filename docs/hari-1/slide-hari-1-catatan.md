@@ -1,6 +1,6 @@
 # Catatan pembicara · slide-hari-1.pptx
 
-Disimpan sebagai teks supaya bisa dipulihkan kalau deck dibangun ulang.
+Disimpan sebagai teks supaya bisa dipulihkan kalau deck dibangun ulang. Sudut pandang: penulis (saya).
 
 ## Slide 1 · Satu tiket. Sampai merge.
 
@@ -100,7 +100,7 @@ Panduan kelas sebenarnya mengganti AGENTS.md dengan versi standar. Versi saya di
 ## Slide 15 · Kalau ingin menelusuri
 
 Ini halaman untuk dibaca setelah presentasi, bukan dibacakan.
-Di repo ada log cerita, log rinci, catatan pembicara yang sedang Anda baca, dan semua buktinya. Pull request nomor tiga isinya kerjaan agent plus komentar review.
+Di repo ada log cerita, log rinci, catatan pembicara yang sedang saya baca, dan semua buktinya. Pull request nomor tiga isinya kerjaan agent plus komentar review.
 Kalau ada pertanyaan soal satu bagian, biasanya jawabannya sudah ada di log.
 
 ## Slide 16 · Besok tanpa manusia
