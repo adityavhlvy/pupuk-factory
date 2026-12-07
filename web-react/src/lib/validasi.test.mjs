@@ -31,3 +31,10 @@ test("hara tanah belum dipilih ditolak", () => {
     "Hara tanah N, P, dan K harus rendah, sedang, atau tinggi",
   );
 });
+
+test("nama petani kosong, hanya spasi, atau tidak ada ditolak", () => {
+  const data = { komoditas: "padi", luas_ha: "1", hara_tanah: sedang };
+  for (const nama of [{ nama_petani: "" }, { nama_petani: "   " }, {}]) {
+    assert.equal(validasiForm({ ...data, ...nama }), "Nama petani wajib diisi", JSON.stringify(nama));
+  }
+});

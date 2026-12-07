@@ -50,6 +50,9 @@ func TestBuatRekomendasiDitolak(t *testing.T) {
 		pesan string
 	}{
 		{"bukan JSON", `halo`, "body harus JSON"},
+		{"nama petani tidak dikirim", `{"komoditas":"padi","luas_ha":1,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`, "Nama petani wajib diisi"},
+		{"nama petani string kosong", `{"nama_petani":"","komoditas":"padi","luas_ha":1,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`, "Nama petani wajib diisi"},
+		{"nama petani hanya spasi", `{"nama_petani":"   ","komoditas":"padi","luas_ha":1,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`, "Nama petani wajib diisi"},
 		{"komoditas tidak dikenal", `{"nama_petani":"Pak Tani","komoditas":"tebu","luas_ha":1,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`, "Komoditas harus padi, jagung, atau kedelai"},
 		{"hara salah", `{"nama_petani":"Pak Tani","komoditas":"padi","luas_ha":1,"hara_tanah":{"n":"x","p":"sedang","k":"sedang"}}`, "Hara tanah N, P, dan K harus rendah, sedang, atau tinggi"},
 	}
@@ -65,6 +68,14 @@ func TestBuatRekomendasiDitolak(t *testing.T) {
 				t.Errorf("error = %q, ingin %q", e["error"], k.pesan)
 			}
 		})
+	}
+}
+
+func TestBuatRekomendasiNamaTerisiDiterima(t *testing.T) {
+	body := `{"nama_petani":"Pak Tani","komoditas":"padi","luas_ha":1,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`
+	rec := kirim(t, NewRouter(NewStore()), http.MethodPost, "/rekomendasi", body)
+	if rec.Code != http.StatusCreated {
+		t.Fatalf("status = %d, ingin 201; body %s", rec.Code, rec.Body)
 	}
 }
 
