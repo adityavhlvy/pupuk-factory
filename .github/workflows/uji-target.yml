@@ -2,10 +2,8 @@ name: uji-target
 on:
   pull_request_target:
     types: [opened, synchronize, reopened]
-permissions:
-  contents: read
 jobs:
   cek:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "pull_request_target jalan di repo ini"
+      - run: echo "tanpa blok permissions"
