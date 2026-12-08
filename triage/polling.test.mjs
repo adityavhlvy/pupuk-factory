@@ -70,7 +70,23 @@ test("lengkapi: SENTRY_BUTUH_MANUSIA=true → kriteria hanya usulan", () => {
 });
 
 test("lengkapi: stack trace tidak terambil → tidak diserahkan ke agent", () => {
-  assert.equal(rencanaLengkapi(HASIL, ENV, { adaLaporan: false }).siap, false);
+  const r = rencanaLengkapi(HASIL, ENV, { adaLaporan: false });
+  assert.equal(r.siap, false);
+  // Pesan lama "kriteria belum cukup" menyesatkan: masalahnya stack trace, bukan kriteria.
+  assert.match(r.komentar, /stack trace tidak terambil/);
+  assert.doesNotMatch(r.komentar, /kriteria belum cukup/);
+});
+
+test("lengkapi: tiga sebab berbeda menghasilkan tiga pesan berbeda", () => {
+  const kurang = rencanaLengkapi({ ...HASIL, siap_agent: false }, ENV).komentar;
+  const manusia = rencanaLengkapi(HASIL, { ...ENV, SENTRY_BUTUH_MANUSIA: "true" }).komentar;
+  const tanpaLaporan = rencanaLengkapi(HASIL, ENV, { adaLaporan: false }).komentar;
+  assert.match(kurang, /kriteria belum cukup/);
+  assert.match(manusia, /USULAN/);
+  assert.match(tanpaLaporan, /stack trace tidak terambil/);
+  assert.notEqual(kurang, manusia);
+  assert.notEqual(kurang, tanpaLaporan);
+  assert.notEqual(manusia, tanpaLaporan);
 });
 
 test("lengkapi: bukan_laporan → hanya label diproses, deskripsi tidak diubah", () => {

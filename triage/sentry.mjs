@@ -16,7 +16,11 @@ export function uraiUrlSentry(url = "") {
 
 export function pathRepo(filename = "") {
   const m = filename.match(FOLDER_APLIKASI);
-  return m ? m[1] : filename.split("/").slice(-2).join("/");
+  const kandidat = m ? m[1] : filename.split("/").slice(-2).join("/");
+  // Path berasal dari stack trace (data eksternal) lalu dipakai sebagai `contents/{path}`.
+  // Tolak bila ada segmen `..`: tanpa ini "api-go/../../x" lolos dan fetch keluar folder aplikasi.
+  if (kandidat.split("/").includes("..")) return "";
+  return kandidat;
 }
 
 // JSON issue + event dari API Sentry → ringkasan untuk tiket (fungsi murni, dites).
@@ -118,6 +122,8 @@ export async function bacaEndpointDariKode(laporan, env = process.env, bacaFile 
       // Error bisa terjadi di fungsi pembantu (mis. store.go) → cari frame berikutnya sampai ketemu route.
       const isi = new Map();
       for (const f of frames) {
+        // pathRepo bisa mengembalikan "" untuk path yang ditolak (mis. mengandung "..").
+        if (!f.file) continue;
         if (!isi.has(f.file)) isi.set(f.file, await bacaFile(f.file, ref, env));
         const teks = isi.get(f.file);
         const nilai = teks && cariEndpoint(teks, f.line);

@@ -45,6 +45,11 @@ test("URL lampiran Sentry diurai jadi org, issue, event", () => {
   assert.equal(uraiUrlSentry("https://github.com/x/y/pull/1"), null);
 });
 
+test("path dengan '..' ditolak, supaya fetch tidak keluar folder aplikasi", () => {
+  assert.equal(pathRepo("/app/api-go/../../etc/passwd"), "");
+  assert.equal(pathRepo("/app/api-go/handler.go"), "api-go/handler.go");
+});
+
 test("path absolut di server dipotong jadi path repo", () => {
   assert.equal(pathRepo("/home/budi/pupuk-factory/api-go/handler.go"), "api-go/handler.go");
   assert.equal(pathRepo("/app/src/lain/x.go"), "lain/x.go");

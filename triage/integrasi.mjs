@@ -167,9 +167,16 @@ export function rencanaLengkapi(hasil, env = process.env, { adaLaporan = true } 
   if (siap) labelIds.push(env.LINEAR_LABEL_SIAP_AGENT);
   let komentar = null;
   if (!siap) {
-    komentar = butuhManusia && hasil.siap_agent && adaLaporan
-      ? "Triage agent: kriteria di deskripsi adalah USULAN. Periksa (perilaku yang benar?), perbaiki bila perlu, lalu pasang label siap-agent."
-      : "Triage agent: kriteria belum cukup untuk agent. Lengkapi kriteria penerimaan lalu pasang label siap-agent.";
+    // Tiga sebab berbeda, tiga pesan berbeda. Sebelumnya "adaLaporan=false" memakai pesan
+    // "kriteria belum cukup", padahal masalahnya stack trace tidak terambil — menyesatkan
+    // penanggung jawab tiket (temuan AI review PR #34).
+    if (!adaLaporan) {
+      komentar = "Triage agent: stack trace tidak terambil dari Sentry, jadi kriteria belum bisa disusun. Periksa SENTRY_TOKEN, lalu lengkapi kriteria penerimaan dan pasang label siap-agent.";
+    } else if (butuhManusia && hasil.siap_agent) {
+      komentar = "Triage agent: kriteria di deskripsi adalah USULAN. Periksa (perilaku yang benar?), perbaiki bila perlu, lalu pasang label siap-agent.";
+    } else {
+      komentar = "Triage agent: kriteria belum cukup untuk agent. Lengkapi kriteria penerimaan lalu pasang label siap-agent.";
+    }
   }
   return { labelIds: labelIds.filter(Boolean), siap, ubahDeskripsi: true, komentar };
 }
