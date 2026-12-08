@@ -136,3 +136,12 @@ test("teksToken: angka dari usage model (format sama dengan footer AI review)", 
   assert.equal(teksToken({ prompt_tokens: 10, completion_tokens: 5 }), " · token masuk 10, keluar 5 (berpikir ?)");
   assert.equal(teksToken(undefined), "");
 });
+
+test("mode sekali-jalan tidak melewati tiket lama (mulai = null)", () => {
+  const sekarang = new Date();
+  const lama = { identifier: "PPK-1", updatedAt: new Date(sekarang.getTime() - 3_600_000).toISOString() };
+  // keadaan default: tiket dianggap lama
+  assert.equal(pisahkanTiketLama([lama], sekarang).lama.length, 1);
+  // keadaan sekali-jalan: semuanya dianggap baru
+  assert.equal(pisahkanTiketLama([lama], null).baru.length, 1);
+});

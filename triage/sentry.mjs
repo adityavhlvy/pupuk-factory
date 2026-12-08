@@ -11,7 +11,11 @@ const POLA_HANDLER = /HandleFunc\(\s*"([A-Z]+ \/[^"]*)"/;
 // URL lampiran Sentry di tiket Linear → { org, issueId, eventId }.
 export function uraiUrlSentry(url = "") {
   const m = String(url).match(/organizations\/([^/]+)\/issues\/(\d+)(?:\/events\/([0-9a-f]+))?/);
-  return m ? { org: m[1], issueId: m[2], eventId: m[3] || "latest" } : null;
+  if (!m) return null;
+  // `org` berasal dari tautan eksternal lalu masuk path API. Tolak karakter di luar slug
+  // (slug Sentry: huruf, angka, garis bawah, garis tengah) — temuan AI review PR #34.
+  if (!/^[A-Za-z0-9_-]+$/.test(m[1])) return null;
+  return { org: m[1], issueId: m[2], eventId: m[3] || "latest" };
 }
 
 export function pathRepo(filename = "") {

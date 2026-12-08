@@ -134,6 +134,10 @@ export function mulaiPolling(env = process.env, batas = buatBatasDispatch(env), 
     sedangJalan = true;
     try {
       await putaranPolling(env, batas, console.log, keadaan);
+    } catch (err) {
+      // Rejection tak tertangani bisa mematikan proses Node. putaranPolling sudah menangkap
+      // error per tahap, tapi ini jaring terakhir (temuan AI review PR #34).
+      console.error("Polling Linear gagal (putaran ini dilewati):", String(err.message).slice(0, 200));
     } finally {
       sedangJalan = false;
     }

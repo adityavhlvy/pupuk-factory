@@ -50,6 +50,13 @@ test("path dengan '..' ditolak, supaya fetch tidak keluar folder aplikasi", () =
   assert.equal(pathRepo("/app/api-go/handler.go"), "api-go/handler.go");
 });
 
+test("org dari tautan eksternal divalidasi: slug aneh ditolak", () => {
+  assert.equal(uraiUrlSentry("https://x/organizations/../issues/1/"), null);
+  assert.equal(uraiUrlSentry("https://x/organizations/a?b/issues/1/"), null);
+  assert.deepEqual(uraiUrlSentry("https://sentry.io/organizations/adityavhlvy/issues/123/"),
+    { org: "adityavhlvy", issueId: "123", eventId: "latest" });
+});
+
 test("path absolut di server dipotong jadi path repo", () => {
   assert.equal(pathRepo("/home/budi/pupuk-factory/api-go/handler.go"), "api-go/handler.go");
   assert.equal(pathRepo("/app/src/lain/x.go"), "lain/x.go");

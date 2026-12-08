@@ -139,7 +139,10 @@ if (perintah === "--uji") {
 } else if (perintah === "--uji-sentry") {
   await uji(sisa.join(" "), { sumber: "sentry", pelapor: "Sentry (alert otomatis)" });
 } else if (perintah === "--polling-sekali") {
-  await putaranPolling(env, batasDispatch);
+  // Mode sekali-jalan = uji/manual: JANGAN anggap tiket yang sudah ada sebagai "lama".
+  // Dengan keadaan default, `mulai` = sekarang, sehingga semua tiket siap-agent dilewati dan
+  // perintah ini tidak pernah bisa menguji dispatch (temuan AI review PR #34).
+  await putaranPolling(env, batasDispatch, console.log, { mulai: null, lamaDilaporkan: new Set() });
 } else if (perintah === "--info-linear") {
   console.log(JSON.stringify(await infoLinear(), null, 2));
 } else {
