@@ -87,8 +87,10 @@ async function jalankanSlack() {
     } catch (err) {
       console.error(err);
       // Fail closed: beri tahu pelapor bahwa laporan belum tercatat, jangan menebak.
+      // Jangan bocorkan teks error penyedia ke channel: bisa memuat nama model, cuplikan
+      // prompt, atau pesan guardrail internal. Penyebab lengkap tetap di log.
       await say({
-        text: `Triage sedang bermasalah, laporan ini *belum* dicatat sebagai tiket. Coba kirim lagi beberapa saat lagi.\n\n_${String(err.message).slice(0, 200)}_`,
+        text: "Triage sedang bermasalah, laporan ini *belum* dicatat sebagai tiket. Coba kirim lagi beberapa saat lagi.",
         thread_ts: message.ts,
       });
     }
