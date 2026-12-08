@@ -3,11 +3,19 @@
 # jawabannya ditulis sebagai KOMENTAR PR. Sifatnya SARAN: job ini tidak memblokir merge
 # (continue-on-error) dan tidak bisa mengubah kode (izin hanya baca isi repo + tulis komentar PR).
 #
-# Pemicu = pull_request_target (BUKAN pull_request): workflow + prompt selalu diambil dari main,
-# sehingga PR tidak bisa mengubah instruksi reviewer-nya sendiri (temuan AI review di gladi).
-# Aman karena job ini TIDAK menjalankan kode dari PR: diff diambil sebagai teks lewat `gh pr diff`.
-# JANGAN menambah langkah yang meng-checkout atau menjalankan kode branch PR di workflow ini.
-# Konsekuensi: perubahan pada file ini baru berlaku setelah di-merge ke main.
+# Pemicu = pull_request (BUKAN pull_request_target).
+# Panduan H2S4 memilih pull_request_target supaya prompt + checklist selalu diambil dari main
+# (PR tidak bisa mengubah instruksi reviewernya sendiri). Di repo ini pull_request_target
+# GAGAL TOTAL: 8 percobaan, semuanya startup_failure tanpa job dan tanpa log, termasuk workflow
+# minimal 12 baris yang sudah terdaftar di main. Pembanding: pull_request sukses 29/29.
+# Keputusan: pakai pull_request, dengan kompensasi berikut.
+#   - Workflow diambil dari branch PR, jadi PR BISA mengubah instruksi reviewer-nya sendiri.
+#     Penahan: .github/workflows/ dan docs/checklist-review.md ada di CODEOWNERS → wajib review pemilik.
+#   - Job ini TIDAK menjalankan kode PR: diff dibaca sebagai teks lewat `gh pr diff`.
+#     JANGAN menambah langkah yang mengeksekusi kode branch PR di sini.
+#   - Secret tetap dipakai: MODEL_API_KEY. Karena pull_request dari branch internal repo sendiri
+#     (bukan fork), secret tersedia. Bila nanti ada kontributor fork, gate approval di
+#     Settings → Actions mengurusnya.
 #
 # Model: endpoint gaya OpenAI (/chat/completions). Bawaan = DeepSeek lewat router latihan,
 # memakai secret yang sama dengan agent (MODEL_API_KEY). Bisa diganti tanpa mengubah file ini:
@@ -16,7 +24,7 @@
 
 name: ai-review
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -53,9 +61,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # Checkout BASE branch (main), bukan branch PR: checklist diambil dari versi yang sudah
-          # disetujui. Bawaan pull_request_target memang base; ditulis eksplisit.
-          ref: ${{ github.base_ref }}
+          # pull_request: checkout branch PR. Checklist tetap diambil dari file di branch ini,
+          # jadi perubahan checklist ikut terlihat di review — sebab itu CODEOWNERS mengunci
+          # path tersebut.
           persist-credentials: false
 
       - name: Lewati bila key model belum diset
