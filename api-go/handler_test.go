@@ -143,6 +143,20 @@ func TestRingkasan(t *testing.T) {
 	}
 }
 
+func TestRingkasanTanpaData(t *testing.T) {
+	rec := kirim(t, NewRouter(NewStore()), http.MethodGet, "/ringkasan", "")
+	if rec.Code != http.StatusNotFound {
+		t.Fatalf("status = %d, ingin 404; body %s", rec.Code, rec.Body)
+	}
+	var e map[string]string
+	if err := json.NewDecoder(rec.Body).Decode(&e); err != nil {
+		t.Fatal(err)
+	}
+	if e["error"] != "Belum ada rekomendasi untuk dirangkum" {
+		t.Errorf("error = %q, ingin %q", e["error"], "Belum ada rekomendasi untuk dirangkum")
+	}
+}
+
 func TestDaftarKomoditas(t *testing.T) {
 	rec := kirim(t, NewRouter(NewStore()), http.MethodGet, "/komoditas", "")
 	if rec.Code != http.StatusOK {

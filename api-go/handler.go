@@ -30,7 +30,12 @@ func NewRouter(store *Store) http.Handler {
 		writeJSON(w, http.StatusOK, store.Get(id))
 	})
 	mux.HandleFunc("GET /ringkasan", func(w http.ResponseWriter, r *http.Request) {
-		writeJSON(w, http.StatusOK, hitungRingkasan(store.All()))
+		data := store.All()
+		if len(data) == 0 {
+			writeError(w, http.StatusNotFound, "Belum ada rekomendasi untuk dirangkum")
+			return
+		}
+		writeJSON(w, http.StatusOK, hitungRingkasan(data))
 	})
 	mux.HandleFunc("GET /komoditas", func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, daftarKomoditas())
@@ -78,6 +83,9 @@ type Ringkasan struct {
 
 func hitungRingkasan(data []Rekomendasi) Ringkasan {
 	hasil := Ringkasan{JumlahRekomendasi: len(data)}
+	if hasil.JumlahRekomendasi == 0 {
+		return hasil
+	}
 	for _, d := range data {
 		hasil.TotalLuasHa += d.LuasHa
 		hasil.TotalUreaKg += d.Dosis.UreaKg
