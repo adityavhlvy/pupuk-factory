@@ -94,6 +94,13 @@ export async function klasifikasiLLM(teks, env = process.env) {
     body: JSON.stringify({
       model: env.MODEL_NAME,
       temperature: 0,
+      // Batas eksplisit: model reasoning membakar sebagian besar jatah untuk berpikir.
+      // Uji 8 Des: laporan biasa butuh sampai 1.717 token keluar; dengan 1.200 jawaban kosong
+      // (finish_reason=length) dan bot menyimpannya sebagai kegagalan model.
+      max_tokens: Number(env.MODEL_MAX_TOKENS) || 4000,
+      // PINTER memasang guardrail sendiri (jailbreak/prompt extraction). Ini pelengkap untuk
+      // penyedia yang tidak punya, dan untuk menjaga perilaku sama bila key diganti.
+      ...(env.MODEL_PARAM ? JSON.parse(env.MODEL_PARAM) : {}),
       messages: [
         { role: "system", content: prompt },
         { role: "user", content: teks },
@@ -102,7 +109,14 @@ export async function klasifikasiLLM(teks, env = process.env) {
   });
   if (!res.ok) throw new Error(`Model error ${res.status}: ${await res.text()}`);
   const data = await res.json();
-  const isi = data.choices[0].message.content.replace(/^```(json)?|```$/gm, "").trim();
+  const pilihan = data.choices[0];
+  if (pilihan.finish_reason === "length") {
+    throw new Error(
+      `Jawaban model terpotong (finish_reason=length, ${data.usage?.completion_tokens ?? "?"} token keluar). ` +
+        'Naikkan MODEL_MAX_TOKENS atau matikan mode berpikir lewat MODEL_PARAM={"reasoning_effort":"none"}.',
+    );
+  }
+  const isi = (pilihan.message.content || "").replace(/^```(json)?|```$/gm, "").trim();
   const hasil = JSON.parse(isi);
   return { ...validasiHasil(hasil), sumber: "llm", usage: data.usage };
 }

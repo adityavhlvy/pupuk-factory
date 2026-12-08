@@ -135,3 +135,13 @@ test("fail closed: model error dilempar, tidak diganti tebakan aturan", async ()
   };
   await assert.rejects(() => klasifikasi("halo, ini cuma tes", env));
 });
+
+test("max_tokens kecil + model tak terjangkau tetap melempar error (fail closed)", async () => {
+  const env = {
+    MODEL_BASE_URL: "http://127.0.0.1:9/v1",
+    MODEL_API_KEY: "sk_uji",
+    MODEL_NAME: "uji",
+    MODEL_MAX_TOKENS: "10",
+  };
+  await assert.rejects(() => klasifikasi("halaman riwayat error 500", env), /Model error|fetch failed|ECONNREFUSED/);
+});
