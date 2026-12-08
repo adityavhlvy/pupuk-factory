@@ -1,9 +1,0 @@
-name: uji-target
-on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
-jobs:
-  cek:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "tanpa blok permissions"
