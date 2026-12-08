@@ -53,6 +53,11 @@ func buatRekomendasi(store *Store, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if in.LuasHa <= 0 {
+		writeError(w, http.StatusBadRequest, "Luas lahan harus lebih dari 0")
+		return
+	}
+
 	dosis, err := hitungDosis(in.Komoditas, in.LuasHa, in.Hara)
 	if err != nil {
 		writeError(w, http.StatusBadRequest, err.Error())
