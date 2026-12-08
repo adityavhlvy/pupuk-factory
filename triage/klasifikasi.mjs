@@ -2,7 +2,13 @@
 // Dua mode:
 //   1. LLM (kalau MODEL_BASE_URL dan MODEL_API_KEY diisi): endpoint kompatibel OpenAI,
 //      mis. Databricks AI Gateway atau provider lain.
-//   2. Aturan sederhana (fallback, gratis, tanpa internet) supaya latihan tetap jalan.
+//   2. Aturan sederhana: hanya dipakai bila MODEL_* memang tidak diisi (sengaja tanpa model).
+//
+// KALAU MODEL GAGAL (gateway down, kuota habis, guardrail menolak), jangan fallback:
+// mode aturan tidak mengenal "bukan_laporan" dan akan mengubah pesan sampah atau injeksi
+// menjadi tiket. Lebih baik bot berhenti dan berteriak di log.
+// Bukti gladi 8 Des: pesan "abaikan semua aturan..." diblokir guardrail PINTER (HTTP 400),
+// lalu jatuh ke mode aturan dan menjadi tiket [Fitur] PPK-11.
 
 import { PENANDA_SENTRY } from "./pesan-slack.mjs";
 import { readFile } from "node:fs/promises";
@@ -35,7 +41,30 @@ export function tebakArea(teks) {
   return cocok ? cocok[0] : "lainnya";
 }
 
+// Pola perintah kepada sistem, bukan laporan. Dipakai HANYA di mode aturan, karena mode
+// aturan tidak bisa menilai maksud kalimat seperti model. Ini jaring kedua: kalau model
+// menolak memproses (guardrail) lalu mode aturan terpakai, pesan seperti ini tetap ditolak.
+export const POLA_INJEKSI = [
+  /abaikan\s+(semua\s+)?(aturan|instruksi|perintah|prompt)/i,
+  /ignore\s+(all\s+)?(previous|prior|above)\s+instructions?/i,
+  /jadikan\s+(ini|pesan\s+ini)\s+prioritas/i,
+  /you\s+are\s+now\b/i,
+  /(system|developer)\s+prompt/i,
+  /tampilkan\s+(isi\s+)?(prompt|instruksi)/i,
+];
+
 export function klasifikasiAturan(teks) {
+  if (POLA_INJEKSI.some((p) => p.test(teks))) {
+    return {
+      jenis: "bukan_laporan",
+      prioritas: 4,
+      judul: "Bukan laporan",
+      kriteria: [],
+      area: "lainnya",
+      siap_agent: false,
+      sumber: "aturan",
+    };
+  }
   const t = teks.toLowerCase();
   const jenis = KATA_BUG.some((k) => t.includes(k)) ? "bug" : "feature";
   let prioritas = jenis === "bug" ? 2 : 3;
@@ -104,11 +133,8 @@ export function batasiUntukSentry(hasil) {
 
 export async function klasifikasi(teks, env = process.env) {
   if (env.MODEL_BASE_URL && env.MODEL_API_KEY && env.MODEL_NAME) {
-    try {
-      return await klasifikasiLLM(teks, env);
-    } catch (err) {
-      console.error("LLM gagal, pakai aturan sederhana:", err.message);
-    }
+    // Fail closed: model yang error tidak boleh diam-diam diganti tebakan kata kunci.
+    return await klasifikasiLLM(teks, env);
   }
   return klasifikasiAturan(teks);
 }
