@@ -9,3 +9,10 @@ dist/
 api-go/api-go
 *.log
 docs/agent-runs/
+
+# Indeks lokal CodeGraph
+.codegraph/
+
+# Cadangan .env (mis. triage/.env.sebelum-pemantau, H2S5-3)
+.env.bak
+*.env.sebelum-*
