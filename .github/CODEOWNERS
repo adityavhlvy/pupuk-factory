@@ -1,0 +1,7 @@
+# Ganti adityavhlvy dengan username GitHub pemilik repo.
+# File aturan agent dan workflow CI wajib direview pemilik, supaya agent tidak bisa melonggarkan aturan diam-diam.
+/.github/                  @adityavhlvy
+/AGENTS.md                 @adityavhlvy
+/opencode.jsonc            @adityavhlvy
+/.kiro/steering/           @adityavhlvy
+/docs/checklist-review.md  @adityavhlvy
