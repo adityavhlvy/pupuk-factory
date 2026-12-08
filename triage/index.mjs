@@ -86,7 +86,11 @@ async function jalankanSlack() {
       await say({ text: baris.join("\n"), thread_ts: message.ts });
     } catch (err) {
       console.error(err);
-      await say({ text: `Triage gagal: ${err.message}`, thread_ts: message.ts });
+      // Fail closed: beri tahu pelapor bahwa laporan belum tercatat, jangan menebak.
+      await say({
+        text: `Triage sedang bermasalah, laporan ini *belum* dicatat sebagai tiket. Coba kirim lagi beberapa saat lagi.\n\n_${String(err.message).slice(0, 200)}_`,
+        thread_ts: message.ts,
+      });
     }
   });
 
@@ -95,10 +99,22 @@ async function jalankanSlack() {
 }
 
 const [, , perintah, ...sisa] = process.argv;
+// --uji dan --uji-sentry menangani error model dengan pesan ringkas, bukan stack trace:
+// kegagalan model adalah keadaan yang wajar (gateway down / guardrail), bukan bug kode.
+async function uji(teks, konteks) {
+  try {
+    await proses(teks, konteks);
+  } catch (err) {
+    console.error("Triage gagal → TIDAK ada tiket (fail closed).");
+    console.error("Penyebab:", String(err.message).slice(0, 300));
+    process.exitCode = 2;
+  }
+}
+
 if (perintah === "--uji") {
-  await proses(sisa.join(" "));
+  await uji(sisa.join(" "));
 } else if (perintah === "--uji-sentry") {
-  await proses(sisa.join(" "), { sumber: "sentry", pelapor: "Sentry (alert otomatis)" });
+  await uji(sisa.join(" "), { sumber: "sentry", pelapor: "Sentry (alert otomatis)" });
 } else if (perintah === "--info-linear") {
   console.log(JSON.stringify(await infoLinear(), null, 2));
 } else {
