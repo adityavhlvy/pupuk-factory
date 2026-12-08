@@ -12,6 +12,7 @@ web-react/
   src/App.jsx        → form + riwayat (UI tipis)
   src/lib/validasi.mjs (+ .test.mjs) → validasi form
   src/lib/angka.mjs (+ .test.mjs)    → baca angka dari input form
+triage/              → triage agent (lihat triage/README.md)
 docs/adr/            → keputusan arsitektur
 docs/                → DoD, checklist review
 .github/             → CI, template PR (JANGAN diubah agent)
