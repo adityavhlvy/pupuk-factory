@@ -22,17 +22,17 @@ Isi folder ini:
 | H2S3 | Agent headless di CI, PR #24 dari tiket PPK-14 |
 | H2S4 | Review manusia: formulir 17 butir + uji sabotase, merge |
 | H2S5 | Aturan alert Sentry `1587205` (Slack + Linear), bot polling 60 detik |
-| H2S6 | J1 (Slack → PR #35, **masih terbuka**) dan J2 (panic → Sentry → PR #36 → kunci #37 → **Resolved**) |
+| H2S6 | J1 (Slack → PR #35, ditahan sehari lalu merged) dan J2 (panic → Sentry → PR #36 → kunci #37 → **Resolved**) |
 
 ## Angka
 
 | Ukuran | Nilai |
 |---|---|
-| PR di rentang #18–#38 | 21 PR: 13 merged, 7 ditutup, 1 terbuka (#35) |
+| PR di rentang #18–#38 | 21 PR: **14 merged**, 7 ditutup |
 | PR buatan agent | #24, #35, #36 (satu ditolak) |
 | Test `triage/` | 25 → 56 |
 | Bug nyata dari AI review | 6 |
-| Tiket Linear | PPK-14 Done · PPK-19 Done · PPK-18 Backlog |
+| Tiket Linear | PPK-14, PPK-18, PPK-19 — semua Done |
 
 ## Dua jalur otomatis
 
@@ -48,11 +48,35 @@ J2  error produksi
                                               merge → Sentry Resolved otomatis
 ```
 
-## Satu hal yang belum selesai
+## J1 ditahan satu hari, dan itu benar
 
-**PR #35 (PPK-18) masih terbuka dan bug-nya masih hidup di `main`.** `Store.Get` mengembalikan `s.data[id-1]` tanpa cek batas, jadi `GET /rekomendasi/99` panic dan dijawab 500, bukan 404. PR #35 sudah berisi perbaikan yang benar (+32/−4, 5 check hijau) tetapi tidak pernah di-merge, dan tiket PPK-18 masih Backlog.
+**PR #35 (PPK-18) sempat terbuka sehari penuh dengan bug-nya masih hidup di `main`.** `Store.Get` mengembalikan `s.data[id-1]` tanpa cek batas, jadi `GET /rekomendasi/99` panic dan dijawab 500, bukan 404.
 
-Diverifikasi 9 Des 2026: `go test` dengan `Get(99)` → `panic: index out of range [98]`; `GET /rekomendasi/99` → `500 {"error":"terjadi kesalahan di server"}`.
+Diverifikasi 9 Des 2026 sebelum merge: `go test` dengan `Get(99)` → `panic: index out of range [98]`; `GET /rekomendasi/99` → `500 {"error":"terjadi kesalahan di server"}`.
+
+**Di-merge 9 Des 2026** (`8c1c07c`), PPK-18 otomatis Done. Sesudah merge:
+
+```
+GET /rekomendasi/1   → 200
+GET /rekomendasi/99  → 404 {"error":"Rekomendasi tidak ditemukan"}
+GET /rekomendasi/0   → 404
+GET /rekomendasi/-1  → 404
+```
+
+Ini bukan kegagalan pipeline. Ini gerbang ✋ bekerja: agent menulis perbaikan yang benar, CI hijau, AI review hijau, dan tetap tidak ada yang masuk `main` sampai manusia memutuskan. Yang salah bukan penahannya, tapi **dokumen Hari 2 yang menulis J1 sebagai selesai padahal belum**.
+
+## Utang test dari PR #35
+
+AI review menandai 4 hal. Dua sudah diputuskan bukan masalah, dua dicatat sebagai utang:
+
+| Temuan | Putusan |
+|---|---|
+| ID ≤ 0 dijawab 404, bukan 400 | **Bukan masalah.** Tiket minta "ID yang tidak ada → 404". 0 dan −1 tidak ada. |
+| Test tidak table-driven | **Utang.** Konvensi `AGENTS.md` minta tabel dengan nama kasus bahasa Indonesia. |
+| `_ = json.Decode` diabaikan | **Utang.** Body rusak akan lolos diam-diam. |
+| Respons POST tidak diperiksa | **Utang.** Test mengasumsikan ID pertama = 1. |
+
+Tiga utang ini tidak menahan merge karena perbaikan bug produksi tidak bergantung padanya. Dicatat di sini supaya tidak hilang di komentar PR.
 
 ## Empat penyimpangan dari panduan
 

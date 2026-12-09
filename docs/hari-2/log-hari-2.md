@@ -1115,6 +1115,16 @@ PR #35 draft         → 5 check hijau (termasuk AI review)
 Isi PR: `store.go` (`Get` mengembalikan `(Rekomendasi, bool)`), `handler.go` (404 + pesan
 persis), `handler_test.go` (dua sisi: id 1 → 200, id 99 → 404).
 
+**Yang tidak terjadi hari itu: merge.** PR #35 dibiarkan draft dan terbuka sehari penuh.
+Bug 500 tetap hidup di `main` sampai 9 Des 2026, ketika PR di-merge (`8c1c07c`) dan
+PPK-18 otomatis Done. Sesudah merge: `/rekomendasi/1` → 200, `/rekomendasi/99` → 404,
+`/rekomendasi/0` dan `/-1` → 404.
+
+Ini gerbang ✋ bekerja, bukan pipeline gagal. Agent menulis perbaikan yang benar, CI hijau,
+AI review hijau, dan tetap tidak ada yang masuk `main` sampai manusia memutuskan. Yang
+salah: dokumen ini sempat menulis J1 sebagai selesai padahal belum. Utang test dari AI
+review dicatat di `docs/hari-2/README.md`.
+
 ### 16.3 J2 · error produksi → Sentry → PR otomatis
 
 ```bash
@@ -1245,9 +1255,9 @@ sesudah.
 
 | Ukuran | Nilai |
 |---|---|
-| PR di rentang #18–#38 | 21 PR: **13 merged**, 7 ditutup, 1 terbuka (#35) |
+| PR di rentang #18–#38 | 21 PR: **14 merged**, 7 ditutup |
 | PR buatan agent | #24 (PPK-14), #35 (PPK-18), #36 (ditolak) |
-| Tiket Linear | PPK-14 Done · PPK-19 Done · **PPK-18 Backlog** (PR #35 belum di-merge) |
+| Tiket Linear | PPK-14, PPK-18, PPK-19 — semua Done |
 | Test `triage/` | 25 → 56 |
 | Bug nyata ditemukan AI review | 5 (PR #34) + 1 (PR #36) |
 | Penyimpangan dari panduan | 4 (lihat di bawah) |

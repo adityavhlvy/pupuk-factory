@@ -328,7 +328,7 @@ Semua hijau, tidak ada pencabutan token.
 | 15:15 | aturan alert `1587205` dibuat (Slack + Linear), diverifikasi via API |
 | 15:20 | bot: `Polling Linear aktif tiap 60 dtk (dispatch mati)` |
 | 15:35 | H2S6-1: token `gho_` dipasang, `AUTO_DISPATCH=true`, dispatch aktif |
-| 15:45 | J1: pesan Slack → PPK-18 → agent → PR #35, 5 check hijau |
+| 15:45 | J1: pesan Slack → PPK-18 → agent → PR #35, 5 check hijau (draft, tidak di-merge) |
 | 16:01 | J2: `go run -tags sentry`, panic, 500 |
 | 16:03 | PPK-19 dilengkapi + agent dipicu, PR #36 |
 | 16:20 | PR #36 ditolak (404 untuk data kosong); kunci dipasang, PR #37 |
@@ -1090,6 +1090,8 @@ run 48023989602  event=repository_dispatch  completed/success
   13. Commit, push, buka PR: success
 
 PR #35  draft  +32/-4  api-go/handler.go, api-go/handler_test.go, api-go/store.go
+        → dibiarkan draft + terbuka sampai 9 Des 2026 (bug 500 masih hidup di main)
+        → di-merge 9 Des 2026: 8c1c07c, PPK-18 otomatis Done
 checks  go · sast-go · triage · web · review  = 5 pass
 ```
 
