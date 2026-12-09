@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Audit guardrail repo + pipeline → tabel Markdown: aturan · status · bukti.
-# Pakai (dari root repo):  bash hari3/cek-guardrail.sh | tee hari3/hasil-audit.md
+# Pakai (dari root repo):  bash docs/hari-3/cek-guardrail.sh | tee docs/hari-3/hasil-audit.md
 # Status: ✅ diterapkan · ❌ belum · ⏸ tidak tersedia / cek manual. Nilai rahasia TIDAK pernah dicetak.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 1

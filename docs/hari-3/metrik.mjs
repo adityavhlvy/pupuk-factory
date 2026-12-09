@@ -1,6 +1,6 @@
 // Dashboard metrik v1 (Markdown) dari data PR GitHub + biaya.
 // Pakai (dari root repo):
-//   node hari3/metrik.mjs hari3/pr.json [hari3/biaya-run.csv] [hari3/harga.csv] > hari3/dashboard-v1.md
+//   node docs/hari-3/metrik.mjs docs/hari-3/pr.json [docs/hari-3/biaya-run.csv] [docs/hari-3/harga.csv] > docs/hari-3/dashboard-v1.md
 // pr.json dibuat dengan perintah di kumpul-biaya.mjs (field commits + comments dibutuhkan untuk rework).
 //
 // Kelompok PR (dari nama branch / judul):
@@ -13,7 +13,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { muatBiaya } from "./hitung-biaya.mjs";
 
-const [fileJson = "hari3/pr.json", fileBiaya = "hari3/biaya-run.csv", fileHarga = "hari3/harga.csv"] = process.argv.slice(2);
+const [fileJson = "docs/hari-3/pr.json", fileBiaya = "docs/hari-3/biaya-run.csv", fileHarga = "docs/hari-3/harga.csv"] = process.argv.slice(2);
 const prs = JSON.parse(readFileSync(fileJson, "utf8"));
 
 const BOT = /(\[bot\]$|^github-actions|^linear)/i;
@@ -45,7 +45,7 @@ const biaya = existsSync(fileBiaya) && existsSync(fileHarga) ? muatBiaya(fileBia
 const tanggal = new Date().toISOString().slice(0, 10);
 
 const out = [];
-out.push(`# Dashboard metrik v1 (draft)`, "", `Dibuat ${tanggal} dari \`${fileJson}\` (${prs.length} PR). Ulangi: \`node hari3/metrik.mjs hari3/pr.json > hari3/dashboard-v1.md\`.`, "");
+out.push(`# Dashboard metrik v1 (draft)`, "", `Dibuat ${tanggal} dari \`${fileJson}\` (${prs.length} PR). Ulangi: \`node docs/hari-3/metrik.mjs docs/hari-3/pr.json > docs/hari-3/dashboard-v1.md\`.`, "");
 out.push("> **⚠️ n kecil:** angka ini menunjukkan **cara mengukur**, belum membuktikan 2–3x. Lead time ikut menghitung jam tunggu manusia (istirahat, malam).", "");
 out.push("| Metrik | agent CI | tiket lain (manusia / IDE / kunci) |", "|---|---|---|");
 const baris = (nama, f) => out.push(`| ${nama} | ${f(grup["agent CI"])} | ${f(grup["tiket lain"])} |`);

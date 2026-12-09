@@ -12,14 +12,14 @@ Yang berdiri sekarang:
 
 | Benda | Keadaan |
 |---|---|
-| `hari3/matriks-routing.md` | 4 komponen AI, model + batas token + bukti + keputusan |
-| `hari3/model-biaya.md` | cost per merged PR **$0,0112 ≈ Rp204** · agent 86% |
-| `hari3/inventaris-secret.md` | 10 entri, 5 temuan |
-| `hari3/kebijakan-guardrail.md` | 20 baris aturan, 13 berstatus + bukti |
-| `hari3/hasil-audit.md` | 16 ✅ · 2 ℹ · **1 ❌** (branch protection) |
-| `hari3/dashboard-v1.md` | accept 67% · rework 0% · lead time 54 mnt · MTTR 11 mnt |
-| `hari3/roadmap-rollout.md` | 8 tahap × 3 lensa + tangga otonomi + 3 gelombang |
-| `hari3/action-plan.md` | 30/60/90 hari, konteks tim solo |
+| `docs/hari-3/matriks-routing.md` | 4 komponen AI, model + batas token + bukti + keputusan |
+| `docs/hari-3/model-biaya.md` | cost per merged PR **$0,0112 ≈ Rp204** · agent 86% |
+| `docs/hari-3/inventaris-secret.md` | 10 entri, 5 temuan |
+| `docs/hari-3/kebijakan-guardrail.md` | 20 baris aturan, 13 berstatus + bukti |
+| `docs/hari-3/hasil-audit.md` | 16 ✅ · 2 ℹ · **1 ❌** (branch protection) |
+| `docs/hari-3/dashboard-v1.md` | accept 67% · rework 0% · lead time 54 mnt · MTTR 11 mnt |
+| `docs/hari-3/roadmap-rollout.md` | 8 tahap × 3 lensa + tangga otonomi + 3 gelombang |
+| `docs/hari-3/action-plan.md` | 30/60/90 hari, konteks tim solo |
 | Tag | `akhir-hari-3` = `05d7824` |
 
 ### 0.1 Angka sesi ini
@@ -86,7 +86,7 @@ Satu PR infrastruktur memasang:
 
 - **`agent.yml`** — langkah baru *Catat token agent*: setelah agent selesai (berhasil **atau** gagal), jumlah token persis dibaca dari sesi OpenCode lalu ditulis ke body PR, Job summary, dan komentar gagal di Linear.
 - **`ai-review.yml`** — boleh memakai key sendiri `AI_REVIEW_API_KEY` (routing per tugas).
-- **`hari3/`** — skrip ukur + template dokumen.
+- **`docs/hari-3/`** — skrip ukur + template dokumen.
 
 Uji skrip dengan data contoh: `$0,0339 ≈ Rp560`, agent 94%. Cocok dengan panduan.
 

@@ -1,8 +1,8 @@
 // Mengumpulkan jejak token dari PR (agent + AI review) dan dari uji triage → satu baris per panggilan model.
 // Pakai (dari root repo):
 //   gh pr list --state all --limit 40 \
-//     --json number,title,state,createdAt,mergedAt,headRefName,body,comments,commits > hari3/pr.json
-//   node hari3/kumpul-biaya.mjs hari3/pr.json [hari3/token-triage.txt] [/home/adityavhlvy-pihc/PIHC/software-factory-training/catatan_peserta/bot.log …] > hari3/biaya-run.csv
+//     --json number,title,state,createdAt,mergedAt,headRefName,body,comments,commits > docs/hari-3/pr.json
+//   node docs/hari-3/kumpul-biaya.mjs docs/hari-3/pr.json [docs/hari-3/token-triage.txt] [/home/adityavhlvy-pihc/PIHC/software-factory-training/catatan_peserta/bot.log …] > docs/hari-3/biaya-run.csv
 //
 // Sumber angka:
 //   agent     : baris "Agent: <model> · token masuk N, keluar M (berpikir K), cache baca C, langkah S"
@@ -15,8 +15,8 @@
 
 import { readFileSync, existsSync } from "node:fs";
 
-const [fileJson = "hari3/pr.json", ...fileLog] = process.argv.slice(2);
-if (!fileLog.length) fileLog.push("hari3/token-triage.txt");
+const [fileJson = "docs/hari-3/pr.json", ...fileLog] = process.argv.slice(2);
+if (!fileLog.length) fileLog.push("docs/hari-3/token-triage.txt");
 const prs = JSON.parse(readFileSync(fileJson, "utf8"));
 
 const POLA_AGENT = /Agent: (\S+) · token masuk (\d+|\?), keluar (\d+|\?) \(berpikir (\d+|\?)\), cache baca (\d+|\?)/;
