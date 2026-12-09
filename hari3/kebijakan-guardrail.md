@@ -5,36 +5,36 @@ Status: **draft**. Kolom **Diisi kapan**: kode langkah pelatihan (⭐ = **minima
 | Area | Aturan | Diterapkan lewat | Diisi kapan | Status + bukti |
 |---|---|---|---|---|
 | Akses | Agent tidak push ke `main`; identitas bot, izin minimum | PAT fine-grained 1 repo / GitHub App | kantor |  |
-| Akses | Agent tidak mengubah file aturan | `opencode.jsonc` + langkah tolak + CODEOWNERS | H3S3-5 (opsional, dari `hasil-audit.md`) |  |
-| Akses | Agent hanya mengerjakan tiket yang ada + terbuka | langkah "Validasi tiket di Linear" (H3S3-4) | **H3S3-5** ⭐ (bukti H3S3-4) |  |
+| Akses | Agent tidak mengubah file aturan | `opencode.jsonc` + langkah tolak + CODEOWNERS | H3S3-5 (opsional, dari `hasil-audit.md`) | ✅ audit #1–#4: `CODEOWNERS:3` · langkah tolak `agent.yml:131` · `opencode.jsonc:36` (bash) · `opencode.jsonc:57` (web) |
+| Akses | Agent hanya mengerjakan tiket yang ada + terbuka | langkah "Validasi tiket di Linear" (H3S3-4) | **H3S3-5** ⭐ (bukti H3S3-4) | ✅ PR #43 · sabotase PPK-14 (Done) ✗ **12 detik**, 0 token, alasan di tiket · audit #7 ✅ `agent.yml:63` · key kosong: latihan lanjut + peringatan, produksi **tolak** |
 | Approval | PR agent wajib 1 approval manusia (G2) | branch protection / review checklist | kantor |  |
-| Approval | Tiket dari error produksi diperiksa manusia sebelum agent (gerbang ✋) | `SENTRY_BUTUH_MANUSIA=true` (H3-0.3) | **H3S3-1** ⭐ |  |
+| Approval | Tiket dari error produksi diperiksa manusia sebelum agent (gerbang ✋) | `SENTRY_BUTUH_MANUSIA=true` (H3-0.3) | **H3S3-1** ⭐ | ✅ `SENTRY_BUTUH_MANUSIA=true`: PPK-20 dibuat **tanpa** `siap-agent`; kriteria bot "tidak panic dan tidak balas 5xx" diganti **404 + pesan JSON** + **200 tidak berubah** (±4 menit); label dipasang manusia |
 | Approval | Deploy produksi wajib persetujuan (G3) | environment protection | sudah terisi · kantor | ⏸ (tidak ada deploy di latihan) |
-| Approval | Temuan AI review berat (panic, keamanan) tidak boleh dilewati: merge ditahan sampai manusia memutuskan | review checklist / status check wajib | sudah terisi (bukti) · aturan: kantor | (bukti H3-0.3: AI review menemukan bug `/terbaru`, PR tetap di-merge) |
-| Biaya | Batas run agent per jam (rate limit pipeline) | `BATAS_DISPATCH_PER_JAM` | **H3S3-1** ⭐ |  |
-| Biaya | Tiket berlabel `siap-agent` lama tidak ikut dipicu saat bot menyala | pemantau Linear (bot) | **H3S3-1** | |
-| Biaya | Batas waktu + satu run per tiket | `timeout-minutes`, `concurrency` | H3S3-5 (opsional) |  |
-| Biaya | Batas token per panggilan | `MAX_TOKENS`, `MAX_DIFF_BYTES` | H3S3-5 (opsional) |  |
+| Approval | Temuan AI review berat (panic, keamanan) tidak boleh dilewati: merge ditahan sampai manusia memutuskan | review checklist / status check wajib | sudah terisi (bukti) · aturan: kantor | ❌ **belum diterapkan.** Bukti H3-0.3: AI review menemukan panic `/terbaru` (temuan #1), PR #41 tetap di-merge karena merge otomatis setelah CI hijau. **Perbaikan:** reviewer wajib membaca komentar AI review sebelum merge, atau jadikan status check wajib |
+| Biaya | Batas run agent per jam (rate limit pipeline) | `BATAS_DISPATCH_PER_JAM` | **H3S3-1** ⭐ | ✅ `BATAS_DISPATCH_PER_JAM=1`: log `PPK-20: agent dipicu (sisa 0 run jam ini)` · audit #15 ✅ |
+| Biaya | Tiket berlabel `siap-agent` lama tidak ikut dipicu saat bot menyala | pemantau Linear (bot) | **H3S3-1** | ✅ start pertama: tidak ada label lama (log "dilewati" tidak muncul). ⚠️ **Celah:** hitungan rem ada di memori bot — restart bot mengosongkan kuota (uji Hari 2: `PPK-8: agent dipicu` setelah restart) |
+| Biaya | Batas waktu + satu run per tiket | `timeout-minutes`, `concurrency` | H3S3-5 (opsional) | ✅ audit #5 `agent.yml:42` (job 30 m, langkah agent 20 m) · #6 `agent.yml:35` (`concurrency: agent-<tiket>`) |
+| Biaya | Batas token per panggilan | `MAX_TOKENS`, `MAX_DIFF_BYTES` | H3S3-5 (opsional) | ✅ audit #11 `ai-review.yml:61` `MAX_TOKENS` 16.000 · #12 `ai-review.yml:57` `MAX_DIFF_BYTES` 60.000 · ⚠️ agent tanpa batas token (hanya 20 menit) · triage tanpa batas |
 | Biaya | Budget per squad + rate limit per pengguna | penyedia model / gateway klien | kantor |  |
-| Biaya | Biaya tiap run tercatat | jejak token di PR + komentar gagal | H3S3-5 (opsional, bukti H3S2) |  |
-| Secret | Secret hanya di Secrets / `.env` (tidak di repo, chat, log) | GitHub Secrets, `.gitignore`, `read -rsp` | **H3S3-5** ⭐ (audit + cek bersih H3S3-2) |  |
+| Biaya | Biaya tiap run tercatat | jejak token di PR + komentar gagal | H3S3-5 (opsional, bukti H3S2) | ✅ audit #8 `agent.yml:117` · #9 `agent.yml:169` · PR #42: `masuk 57.871, keluar 1.286 (berpikir 111), cache baca 71.936, langkah 9` · cost per merged PR **$0,0112 ≈ Rp204** · ⚠️ 4 run tanpa angka token (sebelum Hari 3) |
+| Secret | Secret hanya di Secrets / `.env` (tidak di repo, chat, log) | GitHub Secrets, `.gitignore`, `read -rsp` | **H3S3-5** ⭐ (audit + cek bersih H3S3-2) | ✅ audit #13 + #14 (0 pola token di repo) · `hari3/` ✓ bersih · ⚠️ **celah:** `triage/.env` hanya di 1 laptop; `GITHUB_DISPATCH_TOKEN` memakai OAuth `gh` (seluruh repo akun) |
 | Secret | Tiap secret punya pemilik, cakupan, tanggal kedaluwarsa | `inventaris-secret.md` | H3S3-2 (inventaris) · lengkap di kantor |  |
-| Keamanan | Teks dari luar (tiket, Slack) tidak dieksekusi | `env:` di workflow, validasi kode di triage | H3S3-5 (opsional, dari audit) |  |
+| Keamanan | Teks dari luar (tiket, Slack) tidak dieksekusi | `env:` di workflow, validasi kode di triage | H3S3-5 (opsional, dari audit) | ✅ audit #10: semua `github.event.*` di `agent.yml` lewat `env:`/group |
 | Keamanan | Instruksi sisipan di laporan ditolak | `triage/prompt.md` + kode | kantor (bukti uji Hari 2) |  |
 | Data | Model yang boleh menerima kode/data internal: ______ | kebijakan data klien | kantor (kebijakan data) |  |
 | Data | Data pribadi tidak masuk log/tiket | steering + review | kantor |  |
-| Audit | Setiap perubahan agent bisa ditelusuri: tiket → run → commit bot → PR → review → merge | Linear + Actions + PR | **H3S3-1** ⭐ |  |
+| Audit | Setiap perubahan agent bisa ditelusuri: tiket → run → commit bot → PR → review → merge | Linear + Actions + PR | **H3S3-1** ⭐ | ✅ Sentry `PUPUK-API-GO-2` 02:13 UTC → PPK-20 (dibuat Sentry) → bot lengkapi 02:14 → manusia ubah kriteria + label 02:2x → run `48212128153` → commit bot → PR #42 + AI review → merge manusia → Done → **Resolved**. ⚠️ **Celah:** isi percakapan agent tidak tersimpan; log bot hanya di laptop; judul run agent tidak memuat nomor tiket (harus buka log) |
 
 ## Area wajib manusia / dilarang untuk agent (isi)
 | Area / jenis perubahan | Wajib manusia (G1) | Dilarang untuk agent | Alasan |
 |---|---|---|---|
-| `.github/`, AGENTS.md, `opencode.jsonc` | | ✅ | aturan penilai tidak boleh diubah yang dinilai |
-| Dependency baru (`go.mod`, `package.json`) | | | |
-| Migrasi data / skema | | | |
-| | | | |
+| `.github/`, AGENTS.md, `opencode.jsonc` | — | ✅ | aturan penilai tidak boleh diubah yang dinilai |
+| Dependency baru (`go.mod`, `package.json`) | ✅ | — | menambah permukaan serangan + lisensi; agent tidak bisa menilai risiko rantai pasok |
+| Migrasi data / skema | ✅ | — | tidak bisa dibatalkan; butuh rencana rollback |
+| Modul pembayaran / PII | ✅ | ✅ | kesalahan = kerugian finansial atau kebocoran data |
 
 ## Gerbang yang boleh dilonggarkan nanti (syarat, lihat tangga otonomi di `roadmap-rollout.md`)
-- …
+- **Gerbang ✋ tiket Sentry** boleh dilepas (`SENTRY_BUTUH_MANUSIA=false`) bila **≥ 9 dari 10** tiket Sentry terakhir kriterianya **tidak perlu diubah** manusia **dan** PR agent-nya merged tanpa revisi. Dinaikkan lagi bila ada 1 PR salah arah. Angkanya diambil dari jejak gerbang (berapa tiket yang kriterianya diedit).
 
 ---
 
