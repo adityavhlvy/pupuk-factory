@@ -43,6 +43,18 @@ func TestBuatRekomendasi(t *testing.T) {
 	}
 }
 
+func TestRingkasanTanpaData(t *testing.T) {
+	rec := kirim(t, NewRouter(NewStore()), http.MethodGet, "/ringkasan", "")
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, ingin 200 (bukan panic/500)", rec.Code)
+	}
+	var r Ringkasan
+	_ = json.NewDecoder(rec.Body).Decode(&r)
+	if r != (Ringkasan{}) {
+		t.Errorf("ringkasan = %+v, ingin semua nol", r)
+	}
+}
+
 func TestBuatRekomendasiDitolak(t *testing.T) {
 	kasus := []struct {
 		nama  string
