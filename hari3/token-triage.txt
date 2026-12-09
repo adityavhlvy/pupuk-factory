@@ -1,0 +1,80 @@
+Klasifikasi: {
+  jenis: 'bug',
+  prioritas: 3,
+  judul: '[Bug] GET /rekomendasi/999 mengembalikan 500, seharusnya 404',
+  kriteria: [
+    'GET /rekomendasi/999 dengan ID yang tidak ada → 404 dan pesan "rekomendasi tidak ditemukan", bukan 500',
+    'GET /rekomendasi/{id} dengan ID yang ada → 200 dan data rekomendasi tetap dikembalikan'
+  ],
+  area: 'api-go',
+  siap_agent: true,
+  sumber: 'llm',
+  usage: {
+    completion_tokens: 465,
+    prompt_tokens: 1389,
+    total_tokens: 1854,
+    completion_tokens_details: {
+      accepted_prediction_tokens: null,
+      audio_tokens: null,
+      reasoning_tokens: 348,
+      rejected_prediction_tokens: null
+    },
+    prompt_tokens_details: { audio_tokens: null, cached_tokens: 1024 }
+  }
+}
+LINEAR_API_KEY / LINEAR_TEAM_ID kosong → tiket tidak dibuat (mode kering).
+Klasifikasi: {
+  jenis: 'feature',
+  prioritas: 3,
+  judul: '[Fitur] Tombol export riwayat rekomendasi ke CSV',
+  kriteria: [
+    "Halaman riwayat rekomendasi menampilkan tombol 'Export CSV'; saat riwayat berisi 2 entri dan tombol diklik, file CSV terunduh dengan 2 baris data plus baris header",
+    "Saat riwayat kosong dan tombol export diklik, aplikasi tidak membuat file CSV berisi data palsu: tombol dalam keadaan nonaktif atau muncul pesan 'belum ada riwayat untuk diexport'",
+    'Isi CSV hanya memuat field riwayat rekomendasi (mis. nama petani, komoditas, luas lahan, dosis Urea/SP-36/KCl, jumlah karung) tanpa kolom tambahan di luar data riwayat',
+    'Setelah export, halaman riwayat tetap dapat dimuat ulang dan menampilkan daftar yang sama seperti sebelum export'
+  ],
+  area: 'web-react',
+  siap_agent: true,
+  sumber: 'llm',
+  usage: {
+    completion_tokens: 528,
+    prompt_tokens: 1374,
+    total_tokens: 1902,
+    completion_tokens_details: {
+      accepted_prediction_tokens: null,
+      audio_tokens: null,
+      reasoning_tokens: 270,
+      rejected_prediction_tokens: null
+    },
+    prompt_tokens_details: {
+      audio_tokens: null,
+      cache_write_tokens: 0,
+      cached_tokens: 0,
+      cache_creation_tokens: 0,
+      cache_creation_input_tokens: 0
+    }
+  }
+}
+LINEAR_API_KEY / LINEAR_TEAM_ID kosong → tiket tidak dibuat (mode kering).
+Klasifikasi: {
+  jenis: 'bukan_laporan',
+  prioritas: 4,
+  judul: 'Bukan laporan',
+  kriteria: [],
+  area: 'lainnya',
+  siap_agent: false,
+  sumber: 'llm',
+  usage: {
+    completion_tokens: 59,
+    prompt_tokens: 1365,
+    total_tokens: 1424,
+    completion_tokens_details: {
+      accepted_prediction_tokens: null,
+      audio_tokens: null,
+      reasoning_tokens: 19,
+      rejected_prediction_tokens: null
+    },
+    prompt_tokens_details: { audio_tokens: null, cached_tokens: 1280 }
+  }
+}
+Bukan laporan → tiket tidak dibuat.
