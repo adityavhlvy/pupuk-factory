@@ -78,6 +78,9 @@ type Ringkasan struct {
 
 func hitungRingkasan(data []Rekomendasi) Ringkasan {
 	hasil := Ringkasan{JumlahRekomendasi: len(data)}
+	if len(data) == 0 {
+		return hasil // belum ada data: semua nol, hindari pembagian dengan nol
+	}
 	for _, d := range data {
 		hasil.TotalLuasHa += d.LuasHa
 		hasil.TotalUreaKg += d.Dosis.UreaKg
