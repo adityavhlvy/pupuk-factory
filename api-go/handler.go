@@ -36,7 +36,12 @@ func NewRouter(store *Store) http.Handler {
 			writeError(w, http.StatusBadRequest, "id harus angka")
 			return
 		}
-		writeJSON(w, http.StatusOK, store.Get(id))
+		hasil, ok := store.Get(id)
+		if !ok {
+			writeError(w, http.StatusNotFound, "Rekomendasi tidak ditemukan")
+			return
+		}
+		writeJSON(w, http.StatusOK, hasil)
 	})
 	mux.HandleFunc("GET /ringkasan", func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, hitungRingkasan(store.All()))
