@@ -176,7 +176,7 @@ jobs:
           git commit -m "${TICKET}: ${TICKET_TITLE:-perubahan oleh agent}"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD
           BODY="Dibuat otomatis oleh agent (mode: ${AGENT_MODE}). **Wajib review manusia** dengan docs/checklist-review.md."
-          # Hari 3: baris token di body PR = bahan hari3/kumpul-biaya.mjs.
+          # Hari 3: baris token di body PR = bahan docs/hari-3/kumpul-biaya.mjs.
           [ -s "$RUNNER_TEMP/token.txt" ] && BODY="${BODY}
 
           ---

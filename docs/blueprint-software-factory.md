@@ -65,6 +65,6 @@ Pembanding dari trainer (jangan disalin mentah): `less /home/adityavhlvy-pihc/PI
 - **Selisih dengan latihan:** latihan memakai GitHub Actions + PR; kantor memakai GitLab CI + merge request. Konsepnya sama, nama alatnya berbeda.
 
 ## Lapisan lintas-tahap (diisi di Hari 3)
-- **Model & biaya:** → `hari3/`
-- **Governance:** → `hari3/kebijakan-guardrail.md`
-- **Metrik:** → `hari3/metrik.mjs`
+- **Model & biaya:** → `docs/hari-3/`
+- **Governance:** → `docs/hari-3/kebijakan-guardrail.md`
+- **Metrik:** → `docs/hari-3/metrik.mjs`

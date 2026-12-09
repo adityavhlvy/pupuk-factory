@@ -42,10 +42,10 @@ $ for p in H3-0-infra H3-0-fitur-terbaru H3S3-validasi-tiket; do
 ```bash
 git switch -c alat-ukur-hari-3
 git apply ../dokumen_peserta/patches/H3-0-infra.patch
-# → M .github/workflows/agent.yml · M .github/workflows/ai-review.yml · ?? hari3/
+# → M .github/workflows/agent.yml · M .github/workflows/ai-review.yml · ?? docs/hari-3/
 
-node hari3/kumpul-biaya.mjs hari3/contoh-pr.json hari3/contoh-token-triage.txt > /tmp/contoh-biaya.csv
-node hari3/hitung-biaya.mjs /tmp/contoh-biaya.csv | tail -8
+node docs/hari-3/kumpul-biaya.mjs docs/hari-3/contoh-pr.json docs/hari-3/contoh-token-triage.txt > /tmp/contoh-biaya.csv
+node docs/hari-3/hitung-biaya.mjs /tmp/contoh-biaya.csv | tail -8
 ```
 
 Keluaran uji contoh:
@@ -186,10 +186,10 @@ cd triage
 for m in "GET /rekomendasi/999 mengembalikan 500, seharusnya 404 ..." \
          "tolong tambahkan tombol export riwayat rekomendasi ke CSV" \
          "halo, ini cuma tes"; do
-  LINEAR_API_KEY= npm run --silent uji -- "$m" | tee -a ../hari3/token-triage.txt
+  LINEAR_API_KEY= npm run --silent uji -- "$m" | tee -a ../docs/hari-3/token-triage.txt
 done
 
-$ awk '...' hari3/token-triage.txt
+$ awk '...' docs/hari-3/token-triage.txt
 pesan 3 · rata-rata masuk 1376, keluar 350 · berpikir 637 dari 1052 = 60%
 ```
 
@@ -198,9 +198,9 @@ Jenis benar 3/3: `bug` · `feature` · `bukan_laporan`.
 ### 3.4 H3S2 · Biaya
 
 ```bash
-gh pr list --state all --limit 40 --json number,title,state,createdAt,mergedAt,headRefName,body,comments,commits > hari3/pr.json
-node hari3/kumpul-biaya.mjs hari3/pr.json hari3/token-triage.txt ~/catatan_peserta/bot.log > hari3/biaya-run.csv
-node hari3/hitung-biaya.mjs --pr-per-dev 8 --kurs 18200
+gh pr list --state all --limit 40 --json number,title,state,createdAt,mergedAt,headRefName,body,comments,commits > docs/hari-3/pr.json
+node docs/hari-3/kumpul-biaya.mjs docs/hari-3/pr.json docs/hari-3/token-triage.txt ~/catatan_peserta/bot.log > docs/hari-3/biaya-run.csv
+node docs/hari-3/hitung-biaya.mjs --pr-per-dev 8 --kurs 18200
 ```
 
 ```
@@ -234,7 +234,7 @@ AGENT_BOT_TOKEN        2026-12-08T05:19:45Z
 LINEAR_AGENT_CI_KEY    2026-12-08T05:19:46Z
 MODEL_API_KEY          2026-12-08T05:19:48Z
 
-$ bash hari3/cek-guardrail.sh | tee hari3/hasil-audit.md
+$ bash docs/hari-3/cek-guardrail.sh | tee docs/hari-3/hasil-audit.md
 | 1  | Agent tidak mengubah file aturan | ✅ | CODEOWNERS:3 · agent.yml:131 · opencode.jsonc:36,57 |
 | 7  | Validasi tiket di Linear | ❌ | tidak ditemukan di agent.yml |
 | 15 | Rem biaya | ✅ | BATAS_DISPATCH_PER_JAM=1 |
@@ -275,9 +275,9 @@ Alasan: tiket PPK-14 berstatus Done; agent hanya mengerjakan tiket yang masih te
 ### 3.6 H3S4 · Dashboard
 
 ```bash
-gh pr list --state all --limit 40 --json ... > hari3/pr.json
-node hari3/kumpul-biaya.mjs hari3/pr.json hari3/token-triage.txt ~/catatan_peserta/bot.log > hari3/biaya-run.csv
-node hari3/metrik.mjs hari3/pr.json > hari3/dashboard-v1.md
+gh pr list --state all --limit 40 --json ... > docs/hari-3/pr.json
+node docs/hari-3/kumpul-biaya.mjs docs/hari-3/pr.json docs/hari-3/token-triage.txt ~/catatan_peserta/bot.log > docs/hari-3/biaya-run.csv
+node docs/hari-3/metrik.mjs docs/hari-3/pr.json > docs/hari-3/dashboard-v1.md
 ```
 
 ```
@@ -311,9 +311,9 @@ MTTR PUPUK-API-GO-2: 02:13 → 02:24 = 11 mnt
 ```bash
 # H3S6-3
 git restore api-go/go.mod && rm -f api-go/go.sum
-! grep -rnE 'github_pat_[A-Za-z0-9]{10}|ghp_[A-Za-z0-9]{20}|sk[-_][A-Za-z0-9]{20}|lin_api_[A-Za-z0-9]{10}|xox[abp]-[0-9]|xapp-[0-9]|dapi[0-9a-f]{20}' hari3/ && echo "✓ bersih"
+! grep -rnE 'github_pat_[A-Za-z0-9]{10}|ghp_[A-Za-z0-9]{20}|sk[-_][A-Za-z0-9]{20}|lin_api_[A-Za-z0-9]{10}|xox[abp]-[0-9]|xapp-[0-9]|dapi[0-9a-f]{20}' docs/hari-3/ && echo "✓ bersih"
 git switch -c dokumen-hari-3
-git add hari3/ && git commit -m "Hari 3: matriks routing, model biaya, guardrail, dashboard v1, roadmap, action plan (draft)"
+git add docs/hari-3/ && git commit -m "Hari 3: matriks routing, model biaya, guardrail, dashboard v1, roadmap, action plan (draft)"
 # → PR #44, 5 check ✓, merged 05d7824
 git tag akhir-hari-3 && git push origin akhir-hari-3
 
@@ -415,16 +415,16 @@ pkill -f 'exe/api-go'
 
 | File | Isi |
 |---|---|
-| `hari3/matriks-routing.md` | 4 komponen × (model, batas, bukti, keputusan) + aturan eskalasi |
-| `hari3/model-biaya.md` | tabel biaya + harga + asumsi + proyeksi + 2 cara hemat |
-| `hari3/biaya-run.csv` | 22 baris (5 agent, 14 AI review, 3 triage); 4 baris agent tanpa angka token |
-| `hari3/inventaris-secret.md` | 10 entri + 5 temuan |
-| `hari3/kebijakan-guardrail.md` | 20 baris aturan (13 berstatus) + bukti + area wajib manusia |
-| `hari3/hasil-audit.md` | 20 baris audit (16 ✅ · 2 ℹ · 1 ❌) |
-| `hari3/dashboard-v1.md` | metrik + DORA + catatan manual |
-| `hari3/roadmap-rollout.md` | 8 tahap × 3 lensa + tangga + 3 gelombang |
-| `hari3/action-plan.md` | 30/60/90 hari + konteks tim solo |
-| `hari3/pr.json` | 40 PR (data mentah) |
-| `hari3/token-triage.txt` | 3 pesan triage + usage |
+| `docs/hari-3/matriks-routing.md` | 4 komponen × (model, batas, bukti, keputusan) + aturan eskalasi |
+| `docs/hari-3/model-biaya.md` | tabel biaya + harga + asumsi + proyeksi + 2 cara hemat |
+| `docs/hari-3/biaya-run.csv` | 22 baris (5 agent, 14 AI review, 3 triage); 4 baris agent tanpa angka token |
+| `docs/hari-3/inventaris-secret.md` | 10 entri + 5 temuan |
+| `docs/hari-3/kebijakan-guardrail.md` | 20 baris aturan (13 berstatus) + bukti + area wajib manusia |
+| `docs/hari-3/hasil-audit.md` | 20 baris audit (16 ✅ · 2 ℹ · 1 ❌) |
+| `docs/hari-3/dashboard-v1.md` | metrik + DORA + catatan manual |
+| `docs/hari-3/roadmap-rollout.md` | 8 tahap × 3 lensa + tangga + 3 gelombang |
+| `docs/hari-3/action-plan.md` | 30/60/90 hari + konteks tim solo |
+| `docs/hari-3/pr.json` | 40 PR (data mentah) |
+| `docs/hari-3/token-triage.txt` | 3 pesan triage + usage |
 | `catatan_peserta/log-hari-3.md` | naratif |
 | `catatan_peserta/log-hari-3-detail.md` | file ini |

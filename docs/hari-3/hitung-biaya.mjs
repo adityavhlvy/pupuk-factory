@@ -1,6 +1,6 @@
 // Biaya AI per komponen, per PR, COST PER MERGED PR, dan proyeksi bulanan (draft).
 // Pakai (dari root repo):
-//   node hari3/hitung-biaya.mjs [hari3/biaya-run.csv] [hari3/harga.csv] [--pr-per-dev 8] [--kurs 16500]
+//   node docs/hari-3/hitung-biaya.mjs [docs/hari-3/biaya-run.csv] [docs/hari-3/harga.csv] [--pr-per-dev 8] [--kurs 16500]
 //
 // biaya-run.csv dibuat kumpul-biaya.mjs. harga.csv = harga per 1 juta token (USD) dari halaman harga penyedia.
 // Rumus per panggilan: masuk × harga input + cache baca × harga cache + keluar (termasuk berpikir) × harga output.
@@ -18,7 +18,7 @@ function bacaCsv(path) {
   });
 }
 
-export function muatBiaya(fileBiaya = "hari3/biaya-run.csv", fileHarga = "hari3/harga.csv") {
+export function muatBiaya(fileBiaya = "docs/hari-3/biaya-run.csv", fileHarga = "docs/hari-3/harga.csv") {
   const harga = Object.fromEntries(bacaCsv(fileHarga).map((h) => [h.model, h]));
   const tanpaHarga = new Set();
   const tanpaToken = [];
@@ -97,13 +97,13 @@ function utama() {
   }
 
   if (b.costPerMergedPr !== null) {
-    // Tabel siap tempel: kolom sama dengan "Angka dari latihan" di hari3/model-biaya.md (rata-rata per run + porsi).
+    // Tabel siap tempel: kolom sama dengan "Angka dari latihan" di docs/hari-3/model-biaya.md (rata-rata per run + porsi).
     const n = (x) => Math.round(x).toLocaleString("id-ID");
     const persen = (x) => `${Math.round(x * 100)}%`;
     const prSet = new Set(b.prLengkap.map((p) => p.pr));
     const perMerged = (komp) => b.runs.filter((r) => prSet.has(r.pr) && r.komponen === komp).reduce((s, r) => s + r.usd, 0) / b.mergedLengkap;
     const baris = [["triage", "triage", b.triagePerPesan, "/pesan"], ["agent", "agent", perMerged("agent") + b.gagalTanpaPr / b.mergedLengkap, ""], ["AI review", "ai-review", perMerged("ai-review"), ""]];
-    console.log("\n=== Tabel siap tempel → hari3/model-biaya.md, bagian \"Angka dari latihan\" ===");
+    console.log("\n=== Tabel siap tempel → docs/hari-3/model-biaya.md, bagian \"Angka dari latihan\" ===");
     console.log("| Komponen | Run | Token rata-rata | % berpikir | Biaya/run (USD) | Porsi dari biaya PR |");
     console.log("|---|---|---|---|---|---|");
     for (const [label, k, perPr, satuan] of baris) {

@@ -38,7 +38,7 @@ export function buatBatasDispatch(env = process.env) {
   return new BatasPerJam(Number.isFinite(n) && n >= 0 && env.BATAS_DISPATCH_PER_JAM !== "" ? n : 3);
 }
 
-// Token panggilan model untuk log (bahan biaya Hari 3: hari3/kumpul-biaya.mjs membaca baris ini).
+// Token panggilan model untuk log (bahan biaya Hari 3: docs/hari-3/kumpul-biaya.mjs membaca baris ini).
 // Format sama dengan footer AI review. Tanpa usage (jawaban dari aturan, bukan model) → teks kosong.
 export function teksToken(usage) {
   if (!usage) return "";

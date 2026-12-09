@@ -28,4 +28,6 @@
 | 19 | Daftar secret repo (nama saja) | ℹ | AGENT_BOT_TOKEN, LINEAR_AGENT_CI_KEY, MODEL_API_KEY |
 | 20 | Daftar variabel repo | ℹ | AGENT_MODE=openai, AI_REVIEW_BASE_URL=https://api.pupuk.ai/api/agents/openai/v1, AI_REVIEW_MODEL=deepseek-v4.1-flash-1017 |
 
+> **Snapshot saat audit (H3S3-3), sebelum pipeline dimatikan.** Baris 17 dan 20 berubah setelah H3S6-4: `AUTO_DISPATCH=false`, `AGENT_MODE=dummy`. Menjalankan ulang `bash docs/hari-3/cek-guardrail.sh` sekarang akan menampilkan nilai baru itu; hitungan ✅/❌ tidak berubah.
+
 _Belum dicek otomatis (isi manual di kebijakan): budget/rate limit di penyedia model atau gateway · izin tiap token (lihat inventaris-secret.md) · approval deploy (G3) · kebijakan data._

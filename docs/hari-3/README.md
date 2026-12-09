@@ -11,19 +11,49 @@ Isi folder ini:
 | `slide-hari-3-previews/` | Gambar pratinjau tiap slide (PNG) |
 | `bukti/` | Log bot Hari 3 dan log panic API |
 
-Dokumen kerja Hari 3 ada di `hari3/` di root repo: matriks routing, model biaya, inventaris secret, kebijakan guardrail, hasil audit, dashboard v1, roadmap rollout, action plan.
+## Dokumen kerja
+
+Semua berlabel **draft**. Angka dari latihan = contoh **cara mengukur**, bukan benchmark Pupuk.
+
+| File | Jenis | Dipakai di | Output handover |
+|---|---|---|---|
+| `matriks-routing.md` | dokumen | H3S1 | ⭐ matriks routing model |
+| `model-biaya.md` | dokumen | H3S2-3 | ⭐ model biaya per PR |
+| `kumpul-biaya.mjs` | skrip | H3S2-2 | → `biaya-run.csv` (satu baris per panggilan model) |
+| `harga.csv` | data | H3S2-2 | harga per 1 juta token (isi dari halaman harga penyedia + tanggal) |
+| `hitung-biaya.mjs` | skrip | H3S2-3 | cost per merged PR + proyeksi |
+| `inventaris-secret.md` | dokumen | H3S3-2 | inventaris secret (nama saja, tanpa nilai) |
+| `cek-guardrail.sh` | skrip | H3S3-3 | → `hasil-audit.md` |
+| `kebijakan-guardrail.md` | dokumen | H3S3-5 | ⭐ draft kebijakan guardrail |
+| `metrik.mjs` | skrip | H3S4 | → ⭐ `dashboard-v1.md` |
+| `roadmap-rollout.md` | dokumen | H3S5 | ⭐ blueprint 3 lensa + tangga otonomi + roadmap |
+| `action-plan.md` | dokumen | H3S6 | ⭐ action plan 30/60/90 |
+| `contoh-pr.json`, `contoh-token-triage.txt` | data contoh | coba skrip sebelum data sendiri ada | — |
+
+Urutan data (dari root repo):
+```bash
+gh pr list --state all --limit 40 --json number,title,state,createdAt,mergedAt,headRefName,body,comments,commits > docs/hari-3/pr.json
+node docs/hari-3/kumpul-biaya.mjs docs/hari-3/pr.json docs/hari-3/token-triage.txt ~/catatan_peserta/bot.log > docs/hari-3/biaya-run.csv
+node docs/hari-3/hitung-biaya.mjs
+node docs/hari-3/metrik.mjs docs/hari-3/pr.json > docs/hari-3/dashboard-v1.md
+bash docs/hari-3/cek-guardrail.sh > docs/hari-3/hasil-audit.md
+```
+Coba tanpa data sendiri: `node docs/hari-3/kumpul-biaya.mjs docs/hari-3/contoh-pr.json docs/hari-3/contoh-token-triage.txt`.
+
+Baris manual (run agent gagal tanpa PR; angka dari komentar ⚠️ di tiket Linear / Job summary), tambahkan di akhir `biaya-run.csv`:
+`,PPK-N,gagal,agent,<model>,<masuk>,<keluar>,<berpikir>,<cache>,run gagal tanpa PR`
 
 ## Yang selesai di Hari 3
 
 | Sesi | Hasil |
 |---|---|
 | H3-0 | Alat ukur (PR #40) · satu error produksi lewat gerbang manusia (PPK-20, PR #42) |
-| H3S1 | `hari3/matriks-routing.md` — 4 komponen AI, model + batas token + bukti + keputusan |
-| H3S2 | `hari3/model-biaya.md` — cost per merged PR **$0,0112 ≈ Rp204** · agent 86% |
+| H3S1 | `matriks-routing.md` — 4 komponen AI, model + batas token + bukti + keputusan |
+| H3S2 | `model-biaya.md` — cost per merged PR **$0,0112 ≈ Rp204** · agent 86% |
 | H3S3 | Guardrail PR #43 · `inventaris-secret.md` · `kebijakan-guardrail.md` · `hasil-audit.md` |
-| H3S4 | `hari3/dashboard-v1.md` — accept 67% · rework 0% · lead time 54 mnt · MTTR 11 mnt |
-| H3S5 | `hari3/roadmap-rollout.md` — 8 tahap × 3 lensa + tangga otonomi + 3 gelombang |
-| H3S6 | `hari3/action-plan.md` 30/60/90 · artefak disimpan · tag `akhir-hari-3` · pipeline dimatikan |
+| H3S4 | `dashboard-v1.md` — accept 67% · rework 0% · lead time 54 mnt · MTTR 11 mnt |
+| H3S5 | `roadmap-rollout.md` — 8 tahap × 3 lensa + tangga otonomi + 3 gelombang |
+| H3S6 | `action-plan.md` 30/60/90 · artefak disimpan · tag `akhir-hari-3` · pipeline dimatikan |
 
 ## Angka
 
