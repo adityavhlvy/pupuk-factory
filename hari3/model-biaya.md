@@ -18,7 +18,7 @@ Salin bagian **"Tabel siap tempel"** dari keluaran `node hari3/hitung-biaya.mjs`
 |---|---|---|---|---|---|
 | triage | 3 | masuk 608 + cache 768, keluar 351 | 61% | $0.0003/pesan | 3% |
 | agent | 1 | masuk 57.871 + cache 71.936, keluar 1.286 | 9% | $0.0097 | 86% |
-| AI review | 13 | masuk 7.104, keluar 3.496 | 84% | $0.0032 | 11% |
+| AI review | 14 | masuk 6.772, keluar 3.455 | 84% | $0.0031 | 11% |
 | **Cost per merged PR** | | | | **$0.0112 ≈ Rp204** | 100% |
 
 Harga dari `harga.csv`: `deepseek-v4.1-flash-1017` · 2026-11-24 · contoh trainer: halaman harga SumoPod (harga diskon) — input 0,15 · output 0,60 · cache baca 0,003 USD/1 juta token. **Catatan:** PINTER (gateway yang dipakai) belum punya halaman harga publik; angka ini harga contoh trainer, bukan tarif PINTER.
@@ -36,7 +36,7 @@ Pilih komponen yang porsinya besar atau token/berpikirnya boros (lihat tabel di 
 | Cara | Komponen | Perkiraan hemat | Risiko ke mutu | Cara membuktikan |
 |---|---|---|---|---|
 | 1. **Prompt caching** (sudah bekerja) | agent | cache baca 71.936 token vs masuk 57.871 = **55% input dari cache**; tarif cache 0,003 vs input 0,15 = 50× lebih murah → hemat ±$0,0107/run | tidak ada (isi prompt sama) | bandingkan kolom `cache` vs `masuk` di `biaya-run.csv`; kalau cache turun, biaya naik |
-| 2. **Context pruning** (`MAX_DIFF_BYTES` 60.000 → 30.000, AGENTS.md ringkas) | AI review | AI review 13 run = $0,0411 total; diff terbesar PR #40 (22.620 token masuk). Potong separuh → hemat ±$0,002/run (±6% biaya PR) | temuan bisa terlewat bila diff dipotong | jalankan AI review pada PR yang sama dengan `MAX_DIFF_BYTES` berbeda, bandingkan jumlah temuan nyata |
+| 2. **Context pruning** (`MAX_DIFF_BYTES` 60.000 → 30.000, AGENTS.md ringkas) | AI review | AI review 14 run = $0,0432 total; diff terbesar PR #40 (22.620 token masuk). Potong separuh → hemat ±$0,002/run (±6% biaya PR) | temuan bisa terlewat bila diff dipotong | jalankan AI review pada PR yang sama dengan `MAX_DIFF_BYTES` berbeda, bandingkan jumlah temuan nyata |
 
 **Yang **tidak** saya pilih:** mematikan berpikir (`reasoning_effort: none`) di AI review. Data trainer: −53% token tetapi putusan berubah dari "perlu cek manusia" → "saran revisi". Untuk agent, berpikir hanya 9% dari keluar — tidak layak dioptimasi.
 
