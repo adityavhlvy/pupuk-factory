@@ -7,6 +7,7 @@ Isi folder ini:
 | `log-hari-3.md` | Cerita Hari 3 dengan angka, gambar, dan pelajaran. Mulai dari sini. |
 | `log-hari-3-detail.md` | Versi rinci: perintah persis, keluaran mentah, dan rincian setiap langkah |
 | `slide-hari-3.pptx` | 16 slide untuk dibagikan. Setiap slide punya catatan pembicara. |
+| `naskah-presentasi-hari-3.txt` | Naskah siap baca di HP: teks polos, baris pendek, tanpa markup. Salin tempel langsung. |
 | `slide-hari-3-catatan.md` | Catatan pembicara lengkap: durasi, kalimat pembuka, poin, antisipasi pertanyaan. Juga tertanam di panel Notes PPTX. |
 | `slide-hari-3-previews/` | Gambar pratinjau tiap slide (PNG) |
 | `bukti/` | Log bot Hari 3 dan log panic API |
