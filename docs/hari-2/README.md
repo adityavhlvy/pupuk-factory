@@ -22,17 +22,17 @@ Isi folder ini:
 | H2S3 | Agent headless di CI, PR #24 dari tiket PPK-14 |
 | H2S4 | Review manusia: formulir 17 butir + uji sabotase, merge |
 | H2S5 | Aturan alert Sentry `1587205` (Slack + Linear), bot polling 60 detik |
-| H2S6 | J1 (Slack → PR #35) dan J2 (panic → Sentry → PR #36 → kunci #37 → **Resolved**) |
+| H2S6 | J1 (Slack → PR #35, **masih terbuka**) dan J2 (panic → Sentry → PR #36 → kunci #37 → **Resolved**) |
 
 ## Angka
 
 | Ukuran | Nilai |
 |---|---|
-| PR merged | #18–#38 (21 PR) |
+| PR di rentang #18–#38 | 21 PR: 13 merged, 7 ditutup, 1 terbuka (#35) |
 | PR buatan agent | #24, #35, #36 (satu ditolak) |
 | Test `triage/` | 25 → 56 |
 | Bug nyata dari AI review | 6 |
-| Tiket Linear | PPK-14, PPK-18, PPK-19 — semua Done |
+| Tiket Linear | PPK-14 Done · PPK-19 Done · PPK-18 Backlog |
 
 ## Dua jalur otomatis
 
@@ -47,6 +47,12 @@ J2  error produksi
                                                               ↓
                                               merge → Sentry Resolved otomatis
 ```
+
+## Satu hal yang belum selesai
+
+**PR #35 (PPK-18) masih terbuka dan bug-nya masih hidup di `main`.** `Store.Get` mengembalikan `s.data[id-1]` tanpa cek batas, jadi `GET /rekomendasi/99` panic dan dijawab 500, bukan 404. PR #35 sudah berisi perbaikan yang benar (+32/−4, 5 check hijau) tetapi tidak pernah di-merge, dan tiket PPK-18 masih Backlog.
+
+Diverifikasi 9 Des 2026: `go test` dengan `Get(99)` → `panic: index out of range [98]`; `GET /rekomendasi/99` → `500 {"error":"terjadi kesalahan di server"}`.
 
 ## Empat penyimpangan dari panduan
 

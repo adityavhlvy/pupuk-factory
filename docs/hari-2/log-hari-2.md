@@ -1245,9 +1245,9 @@ sesudah.
 
 | Ukuran | Nilai |
 |---|---|
-| PR merged hari ini | #18–#38 (21 PR) |
+| PR di rentang #18–#38 | 21 PR: **13 merged**, 7 ditutup, 1 terbuka (#35) |
 | PR buatan agent | #24 (PPK-14), #35 (PPK-18), #36 (ditolak) |
-| Tiket Linear | PPK-14, PPK-18, PPK-19 Done |
+| Tiket Linear | PPK-14 Done · PPK-19 Done · **PPK-18 Backlog** (PR #35 belum di-merge) |
 | Test `triage/` | 25 → 56 |
 | Bug nyata ditemukan AI review | 5 (PR #34) + 1 (PR #36) |
 | Penyimpangan dari panduan | 4 (lihat di bawah) |
